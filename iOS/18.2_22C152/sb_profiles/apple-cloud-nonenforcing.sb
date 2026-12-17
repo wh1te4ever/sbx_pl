@@ -1,0 +1,51 @@
+(version 1)
+(%extends-builtin "apple-cloud")
+(enable-profile-flag "disable-enforcement")
+
+;; (default) inherited from parent profile "apple-cloud"
+
+(allow file-lock)
+
+(deny file-write-setugid)
+
+(deny job-creation)
+
+(allow mach-derive-port)
+
+(allow mach-kernel-endpoint)
+
+(allow mach-task-exception-port-set)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow mach-task-special-port*)
+
+(allow process-codesigning)
+
+(allow sandbox-check)
+
+(allow signal
+	(target self)
+)
+
+(allow syscall-unix
+	(syscall-number SYS_exit SYS_kill)
+)
+
+(allow syscall-mig)
+
+(deny system-kas-info)
+
+(allow system-privilege)
+
+(allow process-exec-update-label)

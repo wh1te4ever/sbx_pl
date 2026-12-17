@@ -1,0 +1,17 @@
+{
+  "os": "iOS",
+  "version": "26.2.1",
+  "build": "23C71",
+  "device": "iPhone18,1",
+  "device_name": "iPhone 17 Pro",
+  "boards": [
+    "V53AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2025FallFCS/fullrestores/089-68716/36B64BD0-F945-45BD-8905-6E01F4F916E4/iPhone18,1_26.2.1_23C71_Restore.ipsw",
+  "kernelcache": "kernelcache.release.v53",
+  "kernel_sha256": "277f75a82a0c4688dafb192e230a02b1e682b449cc05583607705c0e5c749b4b",
+  "darwin_version": "Darwin Kernel Version 25.2.0: Fri Jan  9 18:29:04 PST 2026; root:xnu-12377.62.10~267/RELEASE_ARM64_T8150",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.724, BuildCommit: 9fc5d7937fd2dd9641c74ab76661c86655f0e533",
+  "profile_count": 286
+}

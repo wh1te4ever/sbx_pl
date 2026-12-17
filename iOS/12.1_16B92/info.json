@@ -1,0 +1,18 @@
+{
+  "os": "iOS",
+  "version": "12.1",
+  "build": "16B92",
+  "device": "iPhone11,2",
+  "device_name": "iPhone XS",
+  "boards": [
+    "D321AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2018FallFCS/fullrestores/091-91279/962620DC-D4BE-11E8-95BB-DDA8DF3E4363/iPhone11,2_12.1_16B92_Restore.ipsw",
+  "kernelcache": "kernelcache.release.iphone11",
+  "kernel_sha256": "6a91582964c5613f7488bd5445d6bad688bb0a392678ddbfb578f94ec7cc42b7",
+  "darwin_version": "Darwin Kernel Version 18.2.0: Tue Oct 16 21:02:38 PDT 2018; root:xnu-4903.222.5~1/RELEASE_ARM64_T8020",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.724, BuildCommit: 9fc5d7937fd2dd9641c74ab76661c86655f0e533",
+  "decompiler": "SandBlaster (malus-security/sandblaster d417bf9 + third_party/sandblaster/py3-fixes.patch)",
+  "profile_count": 193
+}

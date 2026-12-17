@@ -1,0 +1,17 @@
+{
+  "os": "iOS",
+  "version": "18.5",
+  "build": "22F76",
+  "device": "iPhone17,1",
+  "device_name": "iPhone 16 Pro",
+  "boards": [
+    "D93AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2025SpringFCS/fullrestores/082-45783/9A345601-C46E-4195-A367-4BCA31447055/iPhone17,1_18.5_22F76_Restore.ipsw",
+  "kernelcache": "kernelcache.release.iphone17",
+  "kernel_sha256": "9b66bb826fa92cc57d0b0149cf90040f23afd126be1ac37a6229780f06089766",
+  "darwin_version": "Darwin Kernel Version 24.5.0: Tue Apr 22 20:38:09 PDT 2025; root:xnu-11417.122.4~1/RELEASE_ARM64_T8140",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.724, BuildCommit: 9fc5d7937fd2dd9641c74ab76661c86655f0e533",
+  "profile_count": 280
+}

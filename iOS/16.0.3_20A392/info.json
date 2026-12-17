@@ -1,0 +1,18 @@
+{
+  "os": "iOS",
+  "version": "16.0.3",
+  "build": "20A392",
+  "device": "iPhone15,2",
+  "device_name": "iPhone 14 Pro",
+  "boards": [
+    "D73AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2022FallFCS/fullrestores/012-73279/3A7D022D-9AC0-4473-B80A-9128617C4348/iPhone15,2_16.0.3_20A392_Restore.ipsw",
+  "kernelcache": "kernelcache.release.iphone15",
+  "kernel_sha256": "bba2b0e5e851061ee24dfb283abc18ce4cedee7db5a35d22d365975ff23ab56f",
+  "darwin_version": "Darwin Kernel Version 22.0.0: Tue Oct  4 16:59:26 PDT 2022; root:xnu-8792.2.15~1/RELEASE_ARM64_T8120",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.724, BuildCommit: 9fc5d7937fd2dd9641c74ab76661c86655f0e533",
+  "decompiler": "ipsw sb",
+  "profile_count": 271
+}

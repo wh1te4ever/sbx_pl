@@ -1,0 +1,159 @@
+(version 1)
+(deny default)
+
+(deny mach-lookup
+	(global-name "com.apple.webkit.camera")
+)
+
+(deny dynamic-code-generation)
+
+(allow file-ioctl
+	(literal "/dev/dtracehelper")
+)
+
+(deny file-map-executable)
+(allow file-map-executable
+	(require-all
+		(require-not (require-any
+			(subpath "/system/library/frameworks")
+			(subpath "/system/library/privateframeworks")
+		))
+		(require-any
+			(require-any
+				(subpath "/system/cryptexes/app")
+				(subpath "/system/cryptexes/os")
+				(subpath "/system/cryptexes/rosetta")
+				(subpath "/system/volumes/preboot/cryptexes/app/system")
+				(subpath "/system/volumes/preboot/cryptexes/incoming/os")
+				(subpath "/system/volumes/preboot/cryptexes/os")
+				(subpath "/system/volumes/preboot/cryptexes/rosetta")
+			)
+			(subpath "/library/apple/system/library/coreservices/xprotect.bundle")
+			(subpath "/library/apple/usr/lib")
+			(subpath "/usr/lib")
+		)
+	)
+)
+
+(allow file-read*
+	(literal "/dev/dtracehelper")
+)
+(allow file-read*
+	(require-all
+		(require-not (require-any
+			(subpath "/system/library/frameworks")
+			(subpath "/system/library/privateframeworks")
+		))
+		(require-any
+			(require-any
+				(literal "/system")
+				(literal "/system/volumes")
+				(literal "/system/volumes/preboot")
+				(literal "/system/volumes/preboot/cryptexes")
+				(literal "/system/volumes/preboot/cryptexes/app")
+				(literal "/system/volumes/preboot/cryptexes/incoming")
+			)
+			(require-any
+				(subpath "/system/cryptexes/app")
+				(subpath "/system/cryptexes/os")
+				(subpath "/system/cryptexes/rosetta")
+				(subpath "/system/volumes/preboot/cryptexes/app/system")
+				(subpath "/system/volumes/preboot/cryptexes/incoming/os")
+				(subpath "/system/volumes/preboot/cryptexes/os")
+				(subpath "/system/volumes/preboot/cryptexes/rosetta")
+			)
+			(subpath "/")
+			(subpath "/library/apple/system/library/coreservices/xprotect.bundle")
+			(subpath "/library/apple/usr/lib")
+			(subpath "/usr/lib")
+		)
+	)
+)
+
+(allow file-read-metadata
+	(require-all
+		(require-not (require-any
+			(subpath "/system/library/frameworks")
+			(subpath "/system/library/privateframeworks")
+		))
+		(require-any
+			(require-any
+				(literal "/system")
+				(literal "/system/volumes")
+				(literal "/system/volumes/preboot")
+				(literal "/system/volumes/preboot/cryptexes")
+				(literal "/system/volumes/preboot/cryptexes/app")
+				(literal "/system/volumes/preboot/cryptexes/incoming")
+			)
+			(require-any
+				(subpath "/system/cryptexes/app")
+				(subpath "/system/cryptexes/os")
+				(subpath "/system/cryptexes/rosetta")
+				(subpath "/system/volumes/preboot/cryptexes/app/system")
+				(subpath "/system/volumes/preboot/cryptexes/incoming/os")
+				(subpath "/system/volumes/preboot/cryptexes/os")
+				(subpath "/system/volumes/preboot/cryptexes/rosetta")
+			)
+			(subpath "/")
+			(subpath "/library/apple/system/library/coreservices/xprotect.bundle")
+			(subpath "/library/apple/usr/lib")
+			(subpath "/usr/lib")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-any
+		(extension "com.apple.sandbox.executable")
+		(literal "/appleinternal")
+		(literal "/dev/dtracehelper")
+		(literal "/var")
+	)
+)
+
+(allow file-write-data
+	(literal "/dev/dtracehelper")
+)
+
+(deny iokit-get-properties)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(deny nvram*)
+
+(deny process-info*)
+
+(allow process-info-codesignature)
+
+(deny process-info-pidinfo)
+(allow process-info-pidinfo
+	(target self)
+)
+
+(allow process-info-sandbox-container)
+
+(allow signal
+	(target self)
+)
+
+(allow sysctl-read
+	(require-any
+		(sysctl-name "hw.ephemeral_storage")
+		(sysctl-name "hw.ncpu")
+		(sysctl-name "kern.bootargs")
+		(sysctl-name "kern.osvariant_status")
+		(sysctl-name "kern.osversion")
+		(sysctl-name "machdep.ptrauth_enabled")
+		(sysctl-name "sysctl.name2oid")
+		(sysctl-name "sysctl.oidfmt.*")
+	)
+)

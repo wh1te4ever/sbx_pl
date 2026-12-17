@@ -1,0 +1,18 @@
+{
+  "os": "iOS",
+  "version": "17.7",
+  "build": "21H16",
+  "device": "iPhone16,1",
+  "device_name": "iPhone 15 Pro",
+  "boards": [
+    "D83AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2024FallFCS/fullrestores/062-78878/B8001671-5BAE-49BB-808E-4F399454CE8D/iPhone16,1_17.7_21H16_Restore.ipsw",
+  "kernelcache": "kernelcache.release.iphone16",
+  "kernel_sha256": "88bd01efac2bcfca4f997d5bef4ef4c2157a49823c5b58b243602b368f68e60c",
+  "darwin_version": "Darwin Kernel Version 23.6.0: Thu Aug  1 00:13:44 PDT 2024; root:xnu-10063.142.1.700.5~1/RELEASE_ARM64_T8122",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.724, BuildCommit: 9fc5d7937fd2dd9641c74ab76661c86655f0e533",
+  "decompiler": "ipsw sb",
+  "profile_count": 272
+}

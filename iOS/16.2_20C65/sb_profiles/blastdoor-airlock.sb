@@ -1,0 +1,1011 @@
+(version 1)
+(deny default)
+
+(deny darwin-notification-post)
+
+(deny dynamic-code-generation
+	(with no-report)
+)
+
+(deny file-clone)
+
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(require-any
+			(subpath "/System/Cryptexes")
+			(subpath "/private/preboot/Cryptexes")
+		)
+	)
+)
+
+(deny file-link)
+
+(deny file-map-executable)
+(allow file-map-executable
+	(require-all
+		(require-not (literal "/Developer/Library/PrivateFrameworks/DVTInstrumentsFoundation.framework/liboainject.dylib"))
+		(require-any
+			(subpath "/System/Cryptexes")
+			(subpath "/System/Library")
+			(subpath "/private/preboot/Cryptexes")
+			(subpath "/usr/lib")
+		)
+	)
+)
+
+(allow file-read*
+	(require-all
+		(extension "com.apple.app-sandbox.read")
+		(system-attribute internal-build)
+		(require-any
+			(subpath "${HOME}/Library/SMS")
+			(subpath "/AppleInternal/Library/Messages/BlastDoorTestData")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(extension "com.apple.blastdoor.read")
+		(require-any
+			(require-all
+				(subpath "/private/var")
+				(require-any
+					(require-all
+						(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS(/|$)")
+						(require-any
+							(subpath "${FRONT_USER_HOME}")
+							(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS")
+						)
+					)
+					(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS")
+				)
+			)
+			(require-all
+				(system-attribute internal-build)
+				(require-any
+					(subpath "${HOME}/Library/SMS")
+					(subpath "/AppleInternal/Library/Messages/BlastDoorTestData")
+				)
+			)
+			(require-any
+				(subpath "${HOME}/Library/Photos/Libraries/Syndication.photoslibrary/scopes/syndication/originals")
+				(subpath "${HOME}/Media/PhotoData/UBF/scopes/syndication/originals")
+				(subpath "${PROCESS_TEMP_DIR}/com.apple.TelephonyUtilities/SharePlayActivityImages")
+			)
+			(require-any
+				(subpath "${PROCESS_TEMP_DIR}/com.apple.identityservicesd")
+				(subpath "${PROCESS_TEMP_DIR}/com.apple.imtransferagent")
+			)
+			(subpath "${HOME}/Library/SMS")
+			(subpath "${PROCESS_TEMP_DIR}/com.apple.messages")
+		)
+	)
+)
+(allow file-read*
+	(require-all
+		(file-mode #o0004)
+		(require-any
+			(subpath "/System")
+			(subpath "/private/var/db/dyld")
+			(subpath "/private/var/db/timezone")
+			(subpath "/usr/lib")
+			(subpath "/usr/share")
+		)
+	)
+)
+(allow file-read*
+	(require-any
+		(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences_m.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.coreaudio.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.coremedia.plist")
+		(literal "${FRONT_USER_HOME}/Library/Preferences/kCFPreferencesAnyApplication.plist")
+		(literal "/System")
+		(literal "/dev/null")
+		(literal "/dev/random")
+		(literal "/dev/urandom")
+		(literal "/dev/zero")
+		(literal "/private")
+		(literal "/private/etc/fstab")
+		(literal "/private/etc/group")
+		(literal "/private/etc/hosts")
+		(literal "/private/etc/passwd")
+		(literal "/private/etc/protocols")
+		(literal "/private/etc/services")
+		(literal "/private/preboot")
+		(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences.plist")
+		(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences_m.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.coreaudio.plist")
+		(literal "/private/var/Managed Preferences/mobile/com.apple.coremedia.plist")
+		(literal "/private/var/Managed Preferences/mobile/kCFPreferencesAnyApplication.plist")
+		(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist")
+		(subpath "/")
+		(subpath "/System/Cryptexes")
+		(subpath "/private/preboot/Cryptexes")
+	)
+)
+(deny file-read*)
+
+(allow file-read-data
+	(require-all
+		(require-not (literal "/private/var/preferences/Logging/com.apple.diagnosticd.filter.plist"))
+		(require-any
+			(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences.plist")
+			(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences_m.plist")
+			(literal "/System")
+			(literal "/dev/null")
+			(literal "/dev/random")
+			(literal "/dev/urandom")
+			(literal "/dev/zero")
+			(literal "/private")
+			(literal "/private/etc/fstab")
+			(literal "/private/etc/group")
+			(literal "/private/etc/hosts")
+			(literal "/private/etc/passwd")
+			(literal "/private/etc/protocols")
+			(literal "/private/etc/services")
+			(literal "/private/preboot")
+			(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences.plist")
+			(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist")
+			(require-all
+				(extension "com.apple.app-sandbox.read")
+				(system-attribute internal-build)
+				(require-any
+					(subpath "${HOME}/Library/SMS")
+					(subpath "/AppleInternal/Library/Messages/BlastDoorTestData")
+				)
+			)
+			(require-all
+				(extension "com.apple.blastdoor.read")
+				(require-any
+					(require-all
+						(subpath "/private/var")
+						(require-any
+							(require-all
+								(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS(/|$)")
+								(require-any
+									(subpath "${FRONT_USER_HOME}")
+									(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS")
+								)
+							)
+							(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS")
+						)
+					)
+					(require-all
+						(system-attribute internal-build)
+						(require-any
+							(subpath "${HOME}/Library/SMS")
+							(subpath "/AppleInternal/Library/Messages/BlastDoorTestData")
+						)
+					)
+					(require-any
+						(subpath "${HOME}/Library/Photos/Libraries/Syndication.photoslibrary/scopes/syndication/originals")
+						(subpath "${HOME}/Media/PhotoData/UBF/scopes/syndication/originals")
+						(subpath "${PROCESS_TEMP_DIR}/com.apple.TelephonyUtilities/SharePlayActivityImages")
+					)
+					(require-any
+						(subpath "${PROCESS_TEMP_DIR}/com.apple.identityservicesd")
+						(subpath "${PROCESS_TEMP_DIR}/com.apple.imtransferagent")
+					)
+					(subpath "${HOME}/Library/SMS")
+					(subpath "${PROCESS_TEMP_DIR}/com.apple.messages")
+				)
+			)
+			(require-all
+				(file-mode #o0004)
+				(require-any
+					(require-all
+						(extension "com.apple.app-sandbox.read")
+						(system-attribute internal-build)
+						(require-any
+							(subpath "${HOME}/Library/SMS")
+							(subpath "/AppleInternal/Library/Messages/BlastDoorTestData")
+						)
+					)
+					(subpath "/System")
+					(subpath "/private/var/db/dyld")
+					(subpath "/private/var/db/timezone")
+					(subpath "/usr/lib")
+					(subpath "/usr/share")
+				)
+			)
+			(require-any
+				(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.coreaudio.plist")
+				(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.coremedia.plist")
+				(literal "${FRONT_USER_HOME}/Library/Preferences/kCFPreferencesAnyApplication.plist")
+				(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences_m.plist")
+				(literal "/private/var/Managed Preferences/mobile/com.apple.coreaudio.plist")
+				(literal "/private/var/Managed Preferences/mobile/com.apple.coremedia.plist")
+				(literal "/private/var/Managed Preferences/mobile/kCFPreferencesAnyApplication.plist")
+			)
+			(subpath "/")
+			(subpath "/System/Cryptexes")
+			(subpath "/private/preboot/Cryptexes")
+		)
+	)
+)
+(deny file-read-data
+	(require-all
+		(require-not (literal "/private/var/preferences/Logging/com.apple.diagnosticd.filter.plist"))
+		(require-any
+			(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences.plist")
+			(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences_m.plist")
+			(literal "/System")
+			(literal "/dev/null")
+			(literal "/dev/random")
+			(literal "/dev/urandom")
+			(literal "/dev/zero")
+			(literal "/private")
+			(literal "/private/etc/fstab")
+			(literal "/private/etc/group")
+			(literal "/private/etc/hosts")
+			(literal "/private/etc/passwd")
+			(literal "/private/etc/protocols")
+			(literal "/private/etc/services")
+			(literal "/private/preboot")
+			(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences.plist")
+			(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist")
+			(require-all
+				(extension "com.apple.app-sandbox.read")
+				(system-attribute internal-build)
+				(require-any
+					(subpath "${HOME}/Library/SMS")
+					(subpath "/AppleInternal/Library/Messages/BlastDoorTestData")
+				)
+			)
+			(require-all
+				(extension "com.apple.blastdoor.read")
+				(require-any
+					(require-all
+						(subpath "/private/var")
+						(require-any
+							(require-all
+								(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS(/|$)")
+								(require-any
+									(subpath "${FRONT_USER_HOME}")
+									(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS")
+								)
+							)
+							(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS")
+						)
+					)
+					(require-all
+						(system-attribute internal-build)
+						(require-any
+							(subpath "${HOME}/Library/SMS")
+							(subpath "/AppleInternal/Library/Messages/BlastDoorTestData")
+						)
+					)
+					(require-any
+						(subpath "${HOME}/Library/Photos/Libraries/Syndication.photoslibrary/scopes/syndication/originals")
+						(subpath "${HOME}/Media/PhotoData/UBF/scopes/syndication/originals")
+						(subpath "${PROCESS_TEMP_DIR}/com.apple.TelephonyUtilities/SharePlayActivityImages")
+					)
+					(require-any
+						(subpath "${PROCESS_TEMP_DIR}/com.apple.identityservicesd")
+						(subpath "${PROCESS_TEMP_DIR}/com.apple.imtransferagent")
+					)
+					(subpath "${HOME}/Library/SMS")
+					(subpath "${PROCESS_TEMP_DIR}/com.apple.messages")
+				)
+			)
+			(require-all
+				(file-mode #o0004)
+				(require-any
+					(require-all
+						(extension "com.apple.app-sandbox.read")
+						(system-attribute internal-build)
+						(require-any
+							(subpath "${HOME}/Library/SMS")
+							(subpath "/AppleInternal/Library/Messages/BlastDoorTestData")
+						)
+					)
+					(subpath "/System")
+					(subpath "/private/var/db/dyld")
+					(subpath "/private/var/db/timezone")
+					(subpath "/usr/lib")
+					(subpath "/usr/share")
+				)
+			)
+			(require-any
+				(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.coreaudio.plist")
+				(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.coremedia.plist")
+				(literal "${FRONT_USER_HOME}/Library/Preferences/kCFPreferencesAnyApplication.plist")
+				(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences_m.plist")
+				(literal "/private/var/Managed Preferences/mobile/com.apple.coreaudio.plist")
+				(literal "/private/var/Managed Preferences/mobile/com.apple.coremedia.plist")
+				(literal "/private/var/Managed Preferences/mobile/kCFPreferencesAnyApplication.plist")
+			)
+			(subpath "/")
+			(subpath "/System/Cryptexes")
+			(subpath "/private/preboot/Cryptexes")
+		)
+	)
+)
+
+(allow file-read-metadata
+	(require-any
+		(literal "${FRONT_USER_HOME}")
+		(literal "${FRONT_USER_HOME}/Library/Preferences")
+	)
+)
+(allow file-read-metadata
+	(require-all
+		(require-not (subpath "/Library/Preferences"))
+		(require-any
+			(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences.plist")
+			(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences_m.plist")
+			(literal "/System")
+			(literal "/dev/null")
+			(literal "/dev/random")
+			(literal "/dev/urandom")
+			(literal "/dev/zero")
+			(literal "/private")
+			(literal "/private/etc/fstab")
+			(literal "/private/etc/group")
+			(literal "/private/etc/hosts")
+			(literal "/private/etc/localtime")
+			(literal "/private/etc/passwd")
+			(literal "/private/etc/protocols")
+			(literal "/private/etc/services")
+			(literal "/private/preboot")
+			(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences.plist")
+			(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist")
+			(require-all
+				(extension "com.apple.app-sandbox.read")
+				(system-attribute internal-build)
+				(require-any
+					(subpath "${HOME}/Library/SMS")
+					(subpath "/AppleInternal/Library/Messages/BlastDoorTestData")
+				)
+			)
+			(require-all
+				(extension "com.apple.blastdoor.read")
+				(require-any
+					(require-all
+						(subpath "/private/var")
+						(require-any
+							(require-all
+								(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS(/|$)")
+								(require-any
+									(subpath "${FRONT_USER_HOME}")
+									(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS")
+								)
+							)
+							(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS")
+						)
+					)
+					(require-all
+						(system-attribute internal-build)
+						(require-any
+							(subpath "${HOME}/Library/SMS")
+							(subpath "/AppleInternal/Library/Messages/BlastDoorTestData")
+						)
+					)
+					(require-any
+						(subpath "${HOME}/Library/Photos/Libraries/Syndication.photoslibrary/scopes/syndication/originals")
+						(subpath "${HOME}/Media/PhotoData/UBF/scopes/syndication/originals")
+						(subpath "${PROCESS_TEMP_DIR}/com.apple.TelephonyUtilities/SharePlayActivityImages")
+					)
+					(require-any
+						(subpath "${PROCESS_TEMP_DIR}/com.apple.identityservicesd")
+						(subpath "${PROCESS_TEMP_DIR}/com.apple.imtransferagent")
+					)
+					(subpath "${HOME}/Library/SMS")
+					(subpath "${PROCESS_TEMP_DIR}/com.apple.messages")
+				)
+			)
+			(require-all
+				(file-mode #o0004)
+				(require-any
+					(require-all
+						(extension "com.apple.app-sandbox.read")
+						(system-attribute internal-build)
+						(require-any
+							(subpath "${HOME}/Library/SMS")
+							(subpath "/AppleInternal/Library/Messages/BlastDoorTestData")
+						)
+					)
+					(subpath "/System")
+					(subpath "/private/var/db/dyld")
+					(subpath "/private/var/db/timezone")
+					(subpath "/usr/lib")
+					(subpath "/usr/share")
+				)
+			)
+			(require-any
+				(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.coreaudio.plist")
+				(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.coremedia.plist")
+				(literal "${FRONT_USER_HOME}/Library/Preferences/kCFPreferencesAnyApplication.plist")
+				(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences_m.plist")
+				(literal "/private/var/Managed Preferences/mobile/com.apple.coreaudio.plist")
+				(literal "/private/var/Managed Preferences/mobile/com.apple.coremedia.plist")
+				(literal "/private/var/Managed Preferences/mobile/kCFPreferencesAnyApplication.plist")
+			)
+			(require-any
+				(literal "/etc")
+				(literal "/tmp")
+				(literal "/var")
+			)
+			(subpath "/")
+			(subpath "/System/Cryptexes")
+			(subpath "/private/preboot/Cryptexes")
+			(subpath "/private/var/db/timezone")
+		)
+	)
+)
+(deny file-read-metadata
+	(require-all
+		(require-not (subpath "/Library/Preferences"))
+		(require-any
+			(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences.plist")
+			(literal "${FRONT_USER_HOME}/Library/Preferences/.GlobalPreferences_m.plist")
+			(literal "/System")
+			(literal "/dev/null")
+			(literal "/dev/random")
+			(literal "/dev/urandom")
+			(literal "/dev/zero")
+			(literal "/private")
+			(literal "/private/etc/fstab")
+			(literal "/private/etc/group")
+			(literal "/private/etc/hosts")
+			(literal "/private/etc/localtime")
+			(literal "/private/etc/passwd")
+			(literal "/private/etc/protocols")
+			(literal "/private/etc/services")
+			(literal "/private/preboot")
+			(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences.plist")
+			(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist")
+			(require-all
+				(extension "com.apple.app-sandbox.read")
+				(system-attribute internal-build)
+				(require-any
+					(subpath "${HOME}/Library/SMS")
+					(subpath "/AppleInternal/Library/Messages/BlastDoorTestData")
+				)
+			)
+			(require-all
+				(extension "com.apple.blastdoor.read")
+				(require-any
+					(require-all
+						(subpath "/private/var")
+						(require-any
+							(require-all
+								(regex #"^/private/var/(((mobile|euser[0-9]+)|[-0-9A-F]+)|Users/[^/]+)/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS(/|$)")
+								(require-any
+									(subpath "${FRONT_USER_HOME}")
+									(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS")
+								)
+							)
+							(subpath "/private/var/PersonaVolumes/[^/]+/Containers/Data/[^/]+/[^/]+/tmp/com.apple.MobileSMS")
+						)
+					)
+					(require-all
+						(system-attribute internal-build)
+						(require-any
+							(subpath "${HOME}/Library/SMS")
+							(subpath "/AppleInternal/Library/Messages/BlastDoorTestData")
+						)
+					)
+					(require-any
+						(subpath "${HOME}/Library/Photos/Libraries/Syndication.photoslibrary/scopes/syndication/originals")
+						(subpath "${HOME}/Media/PhotoData/UBF/scopes/syndication/originals")
+						(subpath "${PROCESS_TEMP_DIR}/com.apple.TelephonyUtilities/SharePlayActivityImages")
+					)
+					(require-any
+						(subpath "${PROCESS_TEMP_DIR}/com.apple.identityservicesd")
+						(subpath "${PROCESS_TEMP_DIR}/com.apple.imtransferagent")
+					)
+					(subpath "${HOME}/Library/SMS")
+					(subpath "${PROCESS_TEMP_DIR}/com.apple.messages")
+				)
+			)
+			(require-all
+				(file-mode #o0004)
+				(require-any
+					(require-all
+						(extension "com.apple.app-sandbox.read")
+						(system-attribute internal-build)
+						(require-any
+							(subpath "${HOME}/Library/SMS")
+							(subpath "/AppleInternal/Library/Messages/BlastDoorTestData")
+						)
+					)
+					(subpath "/System")
+					(subpath "/private/var/db/dyld")
+					(subpath "/private/var/db/timezone")
+					(subpath "/usr/lib")
+					(subpath "/usr/share")
+				)
+			)
+			(require-any
+				(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.coreaudio.plist")
+				(literal "${FRONT_USER_HOME}/Library/Preferences/com.apple.coremedia.plist")
+				(literal "${FRONT_USER_HOME}/Library/Preferences/kCFPreferencesAnyApplication.plist")
+				(literal "/private/var/Managed Preferences/mobile/.GlobalPreferences_m.plist")
+				(literal "/private/var/Managed Preferences/mobile/com.apple.coreaudio.plist")
+				(literal "/private/var/Managed Preferences/mobile/com.apple.coremedia.plist")
+				(literal "/private/var/Managed Preferences/mobile/kCFPreferencesAnyApplication.plist")
+			)
+			(require-any
+				(literal "/etc")
+				(literal "/tmp")
+				(literal "/var")
+			)
+			(subpath "/")
+			(subpath "/System/Cryptexes")
+			(subpath "/private/preboot/Cryptexes")
+			(subpath "/private/var/db/timezone")
+		)
+	)
+)
+
+(allow file-write-data
+	(require-all
+		(require-not (literal "/dev/dtracehelper"))
+		(require-any
+			(literal "/dev/null")
+			(literal "/dev/zero")
+		)
+	)
+)
+
+(deny fs-quota*)
+
+(deny fs-snapshot-mount)
+
+(deny iokit-get-properties)
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "platform-name")
+		(iokit-registry-entry-class "IOPlatformExpertDevice")
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "AVCSupported")
+		(iokit-registry-entry-class "AppleAVD")
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "IOSurfaceAcceleratorCapabilitiesDict")
+		(iokit-registry-entry-class "AppleM2ScalerCSCDriver")
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-registry-entry-class "IOPlatformDevice")
+		(require-any
+			(iokit-property "iommu-present")
+			(iokit-property "soc-generation")
+			(require-any
+				(iokit-property "artwork-device-idiom")
+				(iokit-property "artwork-device-subtype")
+				(iokit-property "artwork-display-gamut")
+				(iokit-property "artwork-dynamic-displaymode")
+				(iokit-property "artwork-scale-factor")
+				(iokit-property "compatible-device-fallback")
+				(iokit-property "device-perf-memory-class")
+				(iokit-property "graphics-featureset-class")
+				(iokit-property "graphics-featureset-fallbacks")
+				(iokit-property "product-description")
+				(iokit-property "product-id")
+			)
+		)
+	)
+)
+(allow iokit-get-properties
+	(require-all
+		(iokit-property "HEVCCanDecodeTileToCanvas")
+		(iokit-registry-entry-class "AppleAVD")
+	)
+)
+
+(allow iokit-open-user-client
+	(iokit-registry-entry-class "IOSurfaceRootUserClient")
+	(apply-message-filter
+		(deny iokit-external-method)
+		(allow iokit-external-method
+			(iokit-method-number 0 1 10 11 12 13 14 15 2 20 21 23 27 3 32 34 35 9)
+		)
+	)
+)
+
+(deny iokit-open-service)
+(allow iokit-open-service
+	(require-any
+		(iokit-registry-entry-class "AGXAcceleratorG*")
+		(iokit-registry-entry-class "AppleM2ScalerCSCDriver")
+		(iokit-registry-entry-class "IOSurfaceRoot")
+	)
+)
+
+(allow ipc-posix-shm-read-data
+	(require-any
+		(ipc-posix-name "apple.cfprefs.*")
+		(ipc-posix-name "apple.shm.notification_center")
+	)
+)
+
+(deny mach-bootstrap)
+(allow mach-bootstrap
+	(state-flag "blastdoor-post-launch")
+	(apply-message-filter
+		(deny mach-message-send)
+		(allow mach-message-send
+			(message-number 206 207 711 712 800 804 904)
+		)
+	)
+)
+
+(deny mach-cross-domain-lookup)
+
+(allow mach-lookup
+	(require-all
+		(require-not (global-name "com.apple.diagnosticd"))
+		(require-any
+			(global-name "com.apple.logd")
+			(global-name "com.apple.system.notification_center")
+		)
+	)
+)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(deny necp-client-open)
+
+(deny nvram*)
+
+(allow process-codesigning-entitlements-blob-get)
+
+(allow process-codesigning-entitlements-der-blob-get)
+
+(allow process-codesigning-status-get)
+
+(deny process-info*)
+
+(deny process-info-codesignature
+	(with no-report)
+)
+
+(deny process-info-dirtycontrol)
+(allow process-info-dirtycontrol
+	(target self)
+)
+
+(deny process-info-pidinfo)
+(allow process-info-pidinfo
+	(target self)
+)
+
+(allow signal
+	(target self)
+)
+
+(deny socket-ioctl)
+
+(deny socket-option-get)
+
+(deny socket-option-set)
+
+(deny syscall-unix)
+(allow syscall-unix
+	(require-all
+		(syscall-number SYS_dup2)
+		(state-flag "blastdoor-post-launch")
+	)
+)
+(allow syscall-unix
+	(syscall-number
+		SYS___mac_syscall
+		SYS___pthread_canceled
+		SYS___pthread_markcancel
+		SYS___sigwait
+		SYS___sigwait_nocancel
+		SYS_chflags
+		SYS_chmod
+		SYS_chmod_extended
+		SYS_close
+		SYS_close_nocancel
+		SYS_csops
+		SYS_csops_audittoken
+		SYS_csrctl
+		SYS_dup
+		SYS_exit
+		SYS_fchmod
+		SYS_fchmod_extended
+		SYS_fchmodat
+		SYS_fcntl
+		SYS_fcntl_nocancel
+		SYS_fremovexattr
+		SYS_fsetxattr
+		SYS_fstat
+		SYS_fstat64
+		SYS_fstat64_extended
+		SYS_fstat_extended
+		SYS_fstatat
+		SYS_fstatfs
+		SYS_fstatfs64
+		SYS_futimes
+		SYS_getfsstat
+		SYS_getrlimit
+		SYS_guarded_close_np
+		SYS_ioctl
+		SYS_kevent
+		SYS_kevent64
+		SYS_kevent_id
+		SYS_kevent_qos
+		SYS_kill
+		SYS_lstat
+		SYS_lstat64_extended
+		SYS_lstat_extended
+		SYS_map_with_linking_np
+		SYS_mkdir_extended
+		SYS_mkdirat
+		SYS_mremap_encrypted
+		SYS_objc_bp_assist_cfg_np
+		SYS_open
+		SYS_open_nocancel
+		SYS_openat
+		SYS_openat_nocancel
+		SYS_pread_nocancel
+		SYS_preadv
+		SYS_preadv_nocancel
+		SYS_proc_info
+		SYS_proc_rlimit_control
+		SYS_psynch_rw_downgrade
+		SYS_psynch_rw_longrdlock
+		SYS_psynch_rw_rdlock
+		SYS_psynch_rw_unlock
+		SYS_psynch_rw_unlock2
+		SYS_psynch_rw_upgrade
+		SYS_psynch_rw_wrlock
+		SYS_psynch_rw_yieldwrlock
+		SYS_pwrite
+		SYS_pwrite_nocancel
+		SYS_read
+		SYS_read_nocancel
+		SYS_readv
+		SYS_readv_nocancel
+		SYS_removexattr
+		SYS_sendmsg
+		SYS_sendmsg_nocancel
+		SYS_sendto
+		SYS_sendto_nocancel
+		SYS_setrlimit
+		SYS_setxattr
+		SYS_shm_open
+		SYS_sigaction
+		SYS_sigaltstack
+		SYS_sigpending
+		SYS_sigreturn
+		SYS_sigsuspend
+		SYS_stat
+		SYS_stat64
+		SYS_stat64_extended
+		SYS_stat_extended
+		SYS_statfs
+		SYS_sysctl
+		SYS_sysctlbyname
+		SYS_unlink
+		SYS_unlinkat
+		SYS_utimes
+		SYS_write
+		SYS_write_nocancel
+		SYS_writev
+		SYS_writev_nocancel)
+)
+(allow syscall-unix
+	(require-all
+		(syscall-number
+			SYS___channel_open
+			SYS___pthread_chdir
+			SYS___pthread_fchdir
+			SYS___pthread_kill
+			SYS___pthread_sigmask
+			SYS___semwait_signal_nocancel
+			SYS_abort_with_payload
+			SYS_access
+			SYS_bsdthread_create
+			SYS_bsdthread_ctl
+			SYS_bsdthread_register
+			SYS_bsdthread_terminate
+			SYS_change_fdguard_np
+			SYS_connect
+			SYS_faccessat
+			SYS_fchflags
+			SYS_fsetattrlist
+			SYS_fstatat64
+			SYS_getattrlist
+			SYS_getattrlistbulk
+			SYS_getdirentries64
+			SYS_getentropy
+			SYS_geteuid
+			SYS_getfsstat64
+			SYS_getgid
+			SYS_getrusage
+			SYS_gettimeofday
+			SYS_getuid
+			SYS_getxattr
+			SYS_issetugid
+			SYS_kdebug_trace64
+			SYS_kdebug_trace_string
+			SYS_kdebug_typefilter
+			SYS_listxattr
+			SYS_lseek
+			SYS_lstat64
+			SYS_madvise
+			SYS_mkdir
+			SYS_mmap
+			SYS_mprotect
+			SYS_munmap
+			SYS_os_fault_with_payload
+			SYS_pathconf
+			SYS_pread
+			SYS_process_policy
+			SYS_psynch_cvbroad
+			SYS_psynch_cvclrprepost
+			SYS_psynch_cvsignal
+			SYS_psynch_cvwait
+			SYS_psynch_mutexdrop
+			SYS_psynch_mutexwait
+			SYS_readlink
+			SYS_rmdir
+			SYS_setattrlistat
+			SYS_sigprocmask
+			SYS_sigsuspend_nocancel
+			SYS_socket
+			SYS_statfs64
+			SYS_thread_selfid
+			SYS_ulock_wait
+			SYS_ulock_wait2
+			SYS_ulock_wake
+			SYS_umask
+			SYS_workq_kernreturn)
+		(state-flag "blastdoor-post-launch")
+	)
+)
+(allow syscall-unix
+	(require-all
+		(syscall-number SYS_fsgetpath SYS_getegid SYS_getpid SYS_gettid SYS_workq_open)
+		(state-flag "blastdoor-post-launch")
+	)
+)
+(allow syscall-unix
+	(require-all
+		(syscall-number SYS___disable_threadsignal)
+		(require-any
+			(state-flag "blastdoor-post-launch")
+			(syscall-number SYS_access)
+			(syscall-number SYS_bsdthread_register)
+			(syscall-number SYS_connect)
+			(syscall-number SYS_dup)
+			(syscall-number SYS_fstatat)
+			(syscall-number SYS_fstatat64)
+			(syscall-number SYS_getattrlist)
+			(syscall-number SYS_getdirentries64)
+			(syscall-number SYS_getentropy)
+			(syscall-number SYS_geteuid)
+			(syscall-number SYS_getfsstat)
+			(syscall-number SYS_getfsstat64)
+			(syscall-number SYS_getuid)
+			(syscall-number SYS_issetugid)
+			(syscall-number SYS_kdebug_trace64)
+			(syscall-number SYS_kdebug_trace_string)
+			(syscall-number SYS_kdebug_typefilter)
+			(syscall-number SYS_lseek)
+			(syscall-number SYS_lstat64)
+			(syscall-number SYS_madvise)
+			(syscall-number SYS_map_with_linking_np)
+			(syscall-number SYS_mmap)
+			(syscall-number SYS_mprotect)
+			(syscall-number SYS_munmap)
+			(syscall-number SYS_open)
+			(syscall-number SYS_openat)
+			(syscall-number SYS_socket)
+			(syscall-number SYS_stat64)
+			(syscall-number SYS_thread_selfid)
+			(syscall-number SYS_workq_kernreturn)
+		)
+	)
+)
+(allow syscall-unix
+	(require-all
+		(syscall-number SYS_shared_region_check_np)
+		(state-flag "blastdoor-post-launch")
+	)
+)
+(deny syscall-unix
+	(with message "SIGKILL")
+	(with send-signal "9")
+)
+(deny syscall-unix
+	(with message "blastdoor-messages-reduction")
+	(with send-signal "9")
+	(state-flag "blastdoor-post-launch")
+)
+
+(deny syscall-mach)
+(allow syscall-mach
+	(machtrap-number
+		MSC__kernelrpc_mach_port_allocate_trap
+		MSC__kernelrpc_mach_port_construct_trap
+		MSC__kernelrpc_mach_port_deallocate_trap
+		MSC__kernelrpc_mach_port_destruct_trap
+		MSC__kernelrpc_mach_port_extract_member_trap
+		MSC__kernelrpc_mach_port_get_attributes_trap
+		MSC__kernelrpc_mach_port_guard_trap
+		MSC__kernelrpc_mach_port_insert_member_trap
+		MSC__kernelrpc_mach_port_insert_right_trap
+		MSC__kernelrpc_mach_port_mod_refs_trap
+		MSC__kernelrpc_mach_port_request_notification_trap
+		MSC__kernelrpc_mach_port_type_trap
+		MSC__kernelrpc_mach_vm_allocate_trap
+		MSC__kernelrpc_mach_vm_deallocate_trap
+		MSC__kernelrpc_mach_vm_map_trap
+		MSC__kernelrpc_mach_vm_protect_trap
+		MSC__kernelrpc_mach_vm_purgable_control_trap
+		MSC_host_create_mach_voucher_trap
+		MSC_host_self_trap
+		MSC_iokit_user_client_trap
+		MSC_mach_generate_activity_id
+		MSC_mach_msg2_trap
+		MSC_mach_reply_port
+		MSC_mach_timebase_info_trap
+		MSC_mach_voucher_extract_attr_recipe_trap
+		MSC_mk_timer_create
+		MSC_mk_timer_destroy
+		MSC_pid_for_task
+		MSC_semaphore_signal_trap
+		MSC_semaphore_timedwait_trap
+		MSC_semaphore_wait_trap
+		MSC_syscall_thread_switch
+		MSC_task_self_trap
+		MSC_thread_get_special_reply_port
+		MSC_thread_self_trap)
+)
+
+(allow sysctl-read)
+
+(deny system-fcntl)
+(allow system-fcntl
+	(fcntl-command
+		F_ADDFILESIGS_RETURN
+		F_CHECK_LV
+		F_GETFD
+		F_GETPATH
+		F_GETPROTECTIONCLASS
+		F_NOCACHE
+		F_SETFD
+		F_SPECULATIVE_READ)
+)
+
+(deny system-mac-syscall)
+(allow system-mac-syscall)
+(allow system-mac-syscall
+	(require-any
+		(mac-policy-name "AMFI")
+		(mac-policy-name "Sandbox")
+	)
+)
+
+(deny system-necp-client-action)
+
+(deny system-privilege)
+(deny system-privilege
+	(with no-report)
+	(privilege-id PRIV_GLOBAL_PROC_INFO)
+)
+(deny system-privilege)

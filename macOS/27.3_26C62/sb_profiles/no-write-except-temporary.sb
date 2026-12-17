@@ -1,0 +1,20 @@
+(version 1)
+(allow default)
+
+(deny file-write*)
+(allow file-write*
+	(require-any
+		(subpath "/private/tmp")
+		(subpath "/private/var/folders/[^/]+/[^/]+/-tmp-")
+		(subpath "/private/var/tmp")
+	)
+)
+
+(deny file-write-setugid)
+
+(deny qtn-exec-no-quarantine)
+(allow qtn-exec-no-quarantine
+	(require-ancestor-with-entitlement "com.apple.security.files.user-selected.executable")
+)
+
+(deny system-kas-info)

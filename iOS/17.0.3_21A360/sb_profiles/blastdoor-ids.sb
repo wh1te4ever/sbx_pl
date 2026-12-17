@@ -1,0 +1,871 @@
+(version 1)
+(deny default)
+
+(deny darwin-notification-post)
+
+(deny dynamic-code-generation
+	(with no-report)
+)
+
+(deny file-clone)
+
+(allow file-issue-extension
+	(require-all
+		(extension-class "com.apple.app-sandbox.read")
+		(require-any
+			(subpath "/System/Cryptexes")
+			(subpath "/private/preboot/Cryptexes")
+		)
+	)
+)
+
+(deny file-link)
+
+(deny file-map-executable)
+(allow file-map-executable
+	(require-all
+		(require-not (subpath "/Developer/Library"))
+		(require-any
+			(subpath "/System/Cryptexes")
+			(subpath "/private/preboot/Cryptexes")
+		)
+	)
+)
+(allow file-map-executable
+	(require-any
+		(subpath "/System/Library")
+		(subpath "/usr/lib")
+	)
+)
+
+(allow file-read*
+	(require-all
+		(require-not (literal "/private/var"))
+		(require-not (require-any
+			(subpath "/AppleInternal/Library/VideoCodecs")
+			(subpath "/private/var/wireless/baseband_data")
+			(subpath "/private/xarts")
+			(subpath "/usr/standalone/firmware")
+		))
+		(require-not (subpath "/private/var/hardware"))
+		(require-not (subpath "/private/var/MobileSoftwareUpdate"))
+		(require-not (literal "/dev"))
+		(require-any
+			(literal "/System")
+			(literal "/dev/null")
+			(literal "/dev/random")
+			(literal "/dev/urandom")
+			(literal "/dev/zero")
+			(literal "/private")
+			(literal "/private/etc/fstab")
+			(literal "/private/etc/hosts")
+			(literal "/private/etc/passwd")
+			(literal "/private/etc/services")
+			(literal "/private/preboot")
+			(literal "/private/preboot/cryptex1/current/RestoreVersion.plist")
+			(literal "/private/preboot/cryptex1/current/SystemVersion.plist")
+			(require-all
+				(file-mode #o0004)
+				(require-any
+					(literal "/dev/zero")
+					(subpath "/System")
+					(subpath "/private/var/db/dyld")
+					(subpath "/private/var/db/timezone")
+					(subpath "/usr/lib")
+					(subpath "/usr/share")
+				)
+			)
+			(require-any
+				(literal "/private/etc/group")
+				(literal "/private/etc/protocols")
+			)
+			(subpath "/")
+			(subpath "/System/Cryptexes")
+			(subpath "/private/preboot/Cryptexes")
+		)
+	)
+)
+
+(allow file-read-metadata
+	(require-all
+		(require-not (subpath "/Library/Preferences"))
+		(require-not (literal "/private/var/run/syslog"))
+		(require-any
+			(literal "/private/etc/localtime")
+			(require-all
+				(require-not (literal "/private/var"))
+				(require-not (require-any
+					(subpath "/AppleInternal/Library/VideoCodecs")
+					(subpath "/private/var/wireless/baseband_data")
+					(subpath "/private/xarts")
+					(subpath "/usr/standalone/firmware")
+				))
+				(require-not (subpath "/private/var/hardware"))
+				(require-not (subpath "/private/var/MobileSoftwareUpdate"))
+				(require-not (literal "/dev"))
+				(require-any
+					(literal "/System")
+					(literal "/dev/null")
+					(literal "/dev/random")
+					(literal "/dev/urandom")
+					(literal "/dev/zero")
+					(literal "/private")
+					(literal "/private/etc/fstab")
+					(literal "/private/etc/hosts")
+					(literal "/private/etc/passwd")
+					(literal "/private/etc/services")
+					(literal "/private/preboot")
+					(literal "/private/preboot/cryptex1/current/RestoreVersion.plist")
+					(literal "/private/preboot/cryptex1/current/SystemVersion.plist")
+					(require-all
+						(file-mode #o0004)
+						(require-any
+							(literal "/dev/zero")
+							(subpath "/System")
+							(subpath "/private/var/db/dyld")
+							(subpath "/private/var/db/timezone")
+							(subpath "/usr/lib")
+							(subpath "/usr/share")
+						)
+					)
+					(require-any
+						(literal "/private/etc/group")
+						(literal "/private/etc/protocols")
+					)
+					(subpath "/")
+					(subpath "/System/Cryptexes")
+					(subpath "/private/preboot/Cryptexes")
+				)
+			)
+			(require-any
+				(literal "/etc")
+				(literal "/tmp")
+				(literal "/var")
+			)
+			(subpath "/private/var/db/timezone")
+		)
+	)
+)
+
+(allow file-write*
+	(require-all
+		(subpath "/private/var/cores")
+		(regex #"^/private/var/cores/.+\.core$")
+		(process-attribute is-apple-signed-executable)
+	)
+)
+
+(allow file-write-data
+	(require-all
+		(require-not (literal "/dev/dtracehelper"))
+		(require-any
+			(literal "/dev/null")
+			(literal "/dev/zero")
+			(require-all
+				(subpath "/private/var/cores")
+				(regex #"^/private/var/cores/.+\.core$")
+				(process-attribute is-apple-signed-executable)
+			)
+		)
+	)
+)
+
+(deny fs-quota*)
+
+(deny fs-snapshot-mount)
+
+(deny iokit-get-properties
+	(with no-report)
+)
+
+(deny iokit-open-user-client
+	(with no-report)
+)
+
+(deny iokit-open-service
+	(with no-report)
+)
+
+(allow ipc-posix-shm-read-data
+	(ipc-posix-name "apple.shm.notification_center")
+)
+
+(deny mach-bootstrap)
+(allow mach-bootstrap
+	(state-flag "blastdoor-post-launch")
+	(apply-message-filter
+		(deny mach-message-send)
+		(allow mach-message-send
+			(message-number 206 207 711 712 800 804 904)
+		)
+	)
+)
+
+(deny mach-cross-domain-lookup)
+
+(deny mach-derive-port)
+
+(allow mach-kernel-endpoint)
+
+(allow mach-lookup
+	(require-any
+		(global-name "com.apple.logd")
+		(global-name "com.apple.system.notification_center")
+	)
+)
+(deny mach-lookup
+	(with no-report)
+	(require-all
+		(require-not (xpc-service-name "*"))
+		(require-not (global-name "com.apple.analyticsd"))
+		(require-not (global-name "com.apple.audio.AudioComponentRegistrar"))
+		(require-not (global-name "com.apple.audio.toolbox.reporting.service"))
+		(require-not (global-name "com.apple.CARenderServer"))
+		(require-not (global-name "com.apple.coremedia.mediaparserd.utilities"))
+		(require-not (global-name "com.apple.mobileassetd.v2"))
+		(require-not (global-name "com.apple.mobilegestalt.xpc"))
+		(require-not (global-name "com.apple.powerlog.plxpclogger.xpc"))
+		(global-name "com.apple.system.logger")
+	)
+)
+(deny mach-lookup
+	(require-all
+		(require-not (xpc-service-name "*"))
+		(require-not (global-name "com.apple.analyticsd"))
+		(require-not (global-name "com.apple.audio.AudioComponentRegistrar"))
+		(require-not (global-name "com.apple.audio.toolbox.reporting.service"))
+		(require-not (global-name "com.apple.CARenderServer"))
+		(require-not (global-name "com.apple.coremedia.mediaparserd.utilities"))
+		(require-not (global-name "com.apple.mobileassetd.v2"))
+		(require-not (global-name "com.apple.mobilegestalt.xpc"))
+		(require-not (global-name "com.apple.powerlog.plxpclogger.xpc"))
+		(global-name "com.apple.system.logger")
+	)
+)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(deny mach-task-special-port*)
+
+(deny mach-task-special-port-get)
+(allow mach-task-special-port-get
+	(target self)
+)
+
+(deny necp-client-open)
+
+(deny network-outbound
+	(with no-report)
+	(literal "/private/var/run/syslog")
+)
+(deny network-outbound)
+
+(deny nvram*)
+
+(deny process-info*)
+
+(allow process-info-codesignature)
+
+(deny process-info-dirtycontrol)
+(allow process-info-dirtycontrol
+	(target self)
+)
+
+(deny process-info-pidinfo)
+(allow process-info-pidinfo
+	(target self)
+)
+
+(allow signal
+	(target self)
+)
+
+(deny socket-ioctl)
+
+(deny socket-option-get)
+
+(deny socket-option-set)
+
+(deny syscall-unix)
+(allow syscall-unix
+	(syscall-number
+		SYS_exit
+		SYS_read
+		SYS_write
+		SYS_open
+		SYS_close
+		SYS_unlink
+		SYS_chmod
+		SYS_chown
+		SYS_geteuid
+		SYS_access
+		SYS_chflags
+		SYS_fchflags
+		SYS_kill
+		SYS_dup
+		SYS_sigprocmask
+		SYS_ioctl
+		SYS_mprotect
+		SYS_madvise
+		SYS_fcntl
+		SYS_socket
+		SYS_connect
+		SYS_gettimeofday
+		SYS_writev
+		SYS_fchown
+		SYS_fchmod
+		SYS_mkdir
+		SYS_utimes
+		SYS_futimes
+		SYS_pread
+		SYS_pwrite
+		SYS_csops
+		SYS_csops_audittoken
+		SYS_kdebug_typefilter
+		SYS_kdebug_trace_string
+		SYS_kdebug_trace64
+		SYS_mmap
+		SYS_lseek
+		SYS_sysctl
+		SYS_getattrlist
+		SYS_setxattr
+		SYS_fsetxattr
+		SYS_removexattr
+		SYS_fremovexattr
+		SYS_shm_open
+		SYS_sysctlbyname
+		SYS_chmod_extended
+		SYS_fchmod_extended
+		SYS_psynch_mutexwait
+		SYS_psynch_mutexdrop
+		SYS_psynch_cvbroad
+		SYS_psynch_cvwait
+		SYS_issetugid
+		SYS___pthread_sigmask
+		SYS___disable_threadsignal
+		SYS_proc_info
+		SYS_fstat64
+		SYS_lstat64
+		SYS_getdirentries64
+		SYS_fstatfs64
+		SYS_getfsstat64
+		SYS_bsdthread_create
+		SYS_bsdthread_terminate
+		SYS_lchown
+		SYS_bsdthread_register
+		SYS_workq_open
+		SYS_workq_kernreturn
+		SYS_thread_selfid
+		SYS_kevent_qos
+		SYS_kevent_id
+		SYS___mac_syscall
+		SYS_read_nocancel
+		SYS_write_nocancel
+		SYS_open_nocancel
+		SYS_close_nocancel
+		SYS_fcntl_nocancel
+		SYS_sigsuspend_nocancel
+		SYS_writev_nocancel
+		SYS_pwrite_nocancel
+		SYS___semwait_signal_nocancel
+		SYS_openat
+		SYS_openat_nocancel
+		SYS_fchmodat
+		SYS_fchownat
+		SYS_fstatat64
+		SYS_unlinkat
+		SYS_bsdthread_ctl
+		SYS_getentropy
+		SYS_ulock_wait
+		SYS_ulock_wake
+		SYS_abort_with_payload
+		SYS_os_fault_with_payload
+		SYS_objc_bp_assist_cfg_np
+		SYS_ulock_wait2)
+)
+(allow syscall-unix
+	(require-all
+		(require-not (syscall-number SYS_necp_open))
+		(require-not (syscall-number SYS_necp_client_action))
+		(require-any
+			(require-all
+				(require-not (state-flag "blastdoor-post-launch"))
+				(require-any
+					(require-all
+						(syscall-number SYS_memorystatus_control)
+						(system-attribute internal-build)
+					)
+					(syscall-number SYS___disable_threadsignal)
+					(syscall-number SYS___mac_syscall)
+					(syscall-number SYS___pthread_sigmask)
+					(syscall-number SYS___semwait_signal_nocancel)
+					(syscall-number SYS_abort_with_payload)
+					(syscall-number SYS_access)
+					(syscall-number SYS_bsdthread_create)
+					(syscall-number SYS_bsdthread_ctl)
+					(syscall-number SYS_bsdthread_register)
+					(syscall-number SYS_bsdthread_terminate)
+					(syscall-number SYS_connect)
+					(syscall-number SYS_crossarch_trap)
+					(syscall-number SYS_dup)
+					(syscall-number SYS_fcntl)
+					(syscall-number SYS_fsgetpath)
+					(syscall-number SYS_fstat64)
+					(syscall-number SYS_fstatat)
+					(syscall-number SYS_fstatat64)
+					(syscall-number SYS_fstatfs64)
+					(syscall-number SYS_getattrlist)
+					(syscall-number SYS_getdirentries64)
+					(syscall-number SYS_getegid)
+					(syscall-number SYS_getentropy)
+					(syscall-number SYS_geteuid)
+					(syscall-number SYS_getpid)
+					(syscall-number SYS_getrlimit)
+					(syscall-number SYS_gettid)
+					(syscall-number SYS_gettimeofday)
+					(syscall-number SYS_getuid)
+					(syscall-number SYS_issetugid)
+					(syscall-number SYS_kdebug_trace64)
+					(syscall-number SYS_kdebug_trace_string)
+					(syscall-number SYS_kdebug_typefilter)
+					(syscall-number SYS_kevent_id)
+					(syscall-number SYS_kevent_qos)
+					(syscall-number SYS_lseek)
+					(syscall-number SYS_lstat64)
+					(syscall-number SYS_madvise)
+					(syscall-number SYS_map_with_linking_np)
+					(syscall-number SYS_mkdir)
+					(syscall-number SYS_mmap)
+					(syscall-number SYS_mprotect)
+					(syscall-number SYS_munmap)
+					(syscall-number SYS_open)
+					(syscall-number SYS_openat)
+					(syscall-number SYS_os_fault_with_payload)
+					(syscall-number SYS_pread)
+					(syscall-number SYS_psynch_cvbroad)
+					(syscall-number SYS_psynch_cvclrprepost)
+					(syscall-number SYS_psynch_mutexdrop)
+					(syscall-number SYS_psynch_mutexwait)
+					(syscall-number SYS_read)
+					(syscall-number SYS_read_nocancel)
+					(syscall-number SYS_shared_region_check_np)
+					(syscall-number SYS_sigaction)
+					(syscall-number SYS_socket)
+					(syscall-number SYS_stat64)
+					(syscall-number SYS_thread_selfid)
+					(syscall-number SYS_ulock_wait)
+					(syscall-number SYS_ulock_wait2)
+					(syscall-number SYS_ulock_wake)
+					(syscall-number SYS_workq_kernreturn)
+					(syscall-number SYS_workq_open)
+				)
+			)
+			(require-all
+				(syscall-number SYS_fsgetpath)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_getegid)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_getgid)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_getpid)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_getrlimit)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_gettid)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_getuid)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_munmap)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_psynch_rw_rdlock)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_psynch_rw_unlock)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_psynch_rw_wrlock)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_shared_region_check_np)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_sigaction)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_stat64)
+				(state-flag "blastdoor-post-launch")
+			)
+			(syscall-number SYS___sigwait)
+			(syscall-number SYS___sigwait_nocancel)
+			(syscall-number SYS_csrctl)
+			(syscall-number SYS_fsetattrlist)
+			(syscall-number SYS_fstat)
+			(syscall-number SYS_fstat64_extended)
+			(syscall-number SYS_fstat_extended)
+			(syscall-number SYS_fstatat)
+			(syscall-number SYS_fstatfs)
+			(syscall-number SYS_getattrlistbulk)
+			(syscall-number SYS_getfsstat)
+			(syscall-number SYS_getrusage)
+			(syscall-number SYS_guarded_close_np)
+			(syscall-number SYS_kevent)
+			(syscall-number SYS_kevent64)
+			(syscall-number SYS_lstat)
+			(syscall-number SYS_lstat64_extended)
+			(syscall-number SYS_lstat_extended)
+			(syscall-number SYS_mkdir_extended)
+			(syscall-number SYS_mkdirat)
+			(syscall-number SYS_mremap_encrypted)
+			(syscall-number SYS_pathconf)
+			(syscall-number SYS_pread_nocancel)
+			(syscall-number SYS_preadv)
+			(syscall-number SYS_preadv_nocancel)
+			(syscall-number SYS_proc_rlimit_control)
+			(syscall-number SYS_process_policy)
+			(syscall-number SYS_psynch_rw_downgrade)
+			(syscall-number SYS_psynch_rw_longrdlock)
+			(syscall-number SYS_psynch_rw_unlock2)
+			(syscall-number SYS_psynch_rw_upgrade)
+			(syscall-number SYS_psynch_rw_yieldwrlock)
+			(syscall-number SYS_readlink)
+			(syscall-number SYS_readv)
+			(syscall-number SYS_readv_nocancel)
+			(syscall-number SYS_rmdir)
+			(syscall-number SYS_sendmsg)
+			(syscall-number SYS_sendmsg_nocancel)
+			(syscall-number SYS_sendto)
+			(syscall-number SYS_sendto_nocancel)
+			(syscall-number SYS_setattrlistat)
+			(syscall-number SYS_setrlimit)
+			(syscall-number SYS_sigaltstack)
+			(syscall-number SYS_sigpending)
+			(syscall-number SYS_sigreturn)
+			(syscall-number SYS_sigsuspend)
+			(syscall-number SYS_stat)
+			(syscall-number SYS_stat64_extended)
+			(syscall-number SYS_stat_extended)
+			(syscall-number SYS_statfs)
+			(syscall-number SYS_statfs64)
+			(syscall-number SYS_umask)
+		)
+	)
+)
+(deny syscall-unix
+	(with message "SIGKILL")
+	(with send-signal "9")
+	(require-all
+		(require-not (syscall-number SYS_necp_open))
+		(require-not (syscall-number SYS_necp_client_action))
+		(require-any
+			(require-all
+				(require-not (state-flag "blastdoor-post-launch"))
+				(require-any
+					(require-all
+						(syscall-number SYS_memorystatus_control)
+						(system-attribute internal-build)
+					)
+					(syscall-number SYS___disable_threadsignal)
+					(syscall-number SYS___mac_syscall)
+					(syscall-number SYS___pthread_sigmask)
+					(syscall-number SYS___semwait_signal_nocancel)
+					(syscall-number SYS_abort_with_payload)
+					(syscall-number SYS_access)
+					(syscall-number SYS_bsdthread_create)
+					(syscall-number SYS_bsdthread_ctl)
+					(syscall-number SYS_bsdthread_register)
+					(syscall-number SYS_bsdthread_terminate)
+					(syscall-number SYS_connect)
+					(syscall-number SYS_crossarch_trap)
+					(syscall-number SYS_dup)
+					(syscall-number SYS_fcntl)
+					(syscall-number SYS_fsgetpath)
+					(syscall-number SYS_fstat64)
+					(syscall-number SYS_fstatat)
+					(syscall-number SYS_fstatat64)
+					(syscall-number SYS_fstatfs64)
+					(syscall-number SYS_getattrlist)
+					(syscall-number SYS_getdirentries64)
+					(syscall-number SYS_getegid)
+					(syscall-number SYS_getentropy)
+					(syscall-number SYS_geteuid)
+					(syscall-number SYS_getpid)
+					(syscall-number SYS_getrlimit)
+					(syscall-number SYS_gettid)
+					(syscall-number SYS_gettimeofday)
+					(syscall-number SYS_getuid)
+					(syscall-number SYS_issetugid)
+					(syscall-number SYS_kdebug_trace64)
+					(syscall-number SYS_kdebug_trace_string)
+					(syscall-number SYS_kdebug_typefilter)
+					(syscall-number SYS_kevent_id)
+					(syscall-number SYS_kevent_qos)
+					(syscall-number SYS_lseek)
+					(syscall-number SYS_lstat64)
+					(syscall-number SYS_madvise)
+					(syscall-number SYS_map_with_linking_np)
+					(syscall-number SYS_mkdir)
+					(syscall-number SYS_mmap)
+					(syscall-number SYS_mprotect)
+					(syscall-number SYS_munmap)
+					(syscall-number SYS_open)
+					(syscall-number SYS_openat)
+					(syscall-number SYS_os_fault_with_payload)
+					(syscall-number SYS_pread)
+					(syscall-number SYS_psynch_cvbroad)
+					(syscall-number SYS_psynch_cvclrprepost)
+					(syscall-number SYS_psynch_mutexdrop)
+					(syscall-number SYS_psynch_mutexwait)
+					(syscall-number SYS_read)
+					(syscall-number SYS_read_nocancel)
+					(syscall-number SYS_shared_region_check_np)
+					(syscall-number SYS_sigaction)
+					(syscall-number SYS_socket)
+					(syscall-number SYS_stat64)
+					(syscall-number SYS_thread_selfid)
+					(syscall-number SYS_ulock_wait)
+					(syscall-number SYS_ulock_wait2)
+					(syscall-number SYS_ulock_wake)
+					(syscall-number SYS_workq_kernreturn)
+					(syscall-number SYS_workq_open)
+				)
+			)
+			(require-all
+				(syscall-number SYS_fsgetpath)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_getegid)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_getgid)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_getpid)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_getrlimit)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_gettid)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_getuid)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_munmap)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_psynch_rw_rdlock)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_psynch_rw_unlock)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_psynch_rw_wrlock)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_shared_region_check_np)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_sigaction)
+				(state-flag "blastdoor-post-launch")
+			)
+			(require-all
+				(syscall-number SYS_stat64)
+				(state-flag "blastdoor-post-launch")
+			)
+			(syscall-number SYS___sigwait)
+			(syscall-number SYS___sigwait_nocancel)
+			(syscall-number SYS_csrctl)
+			(syscall-number SYS_fsetattrlist)
+			(syscall-number SYS_fstat)
+			(syscall-number SYS_fstat64_extended)
+			(syscall-number SYS_fstat_extended)
+			(syscall-number SYS_fstatat)
+			(syscall-number SYS_fstatfs)
+			(syscall-number SYS_getattrlistbulk)
+			(syscall-number SYS_getfsstat)
+			(syscall-number SYS_getrusage)
+			(syscall-number SYS_guarded_close_np)
+			(syscall-number SYS_kevent)
+			(syscall-number SYS_kevent64)
+			(syscall-number SYS_lstat)
+			(syscall-number SYS_lstat64_extended)
+			(syscall-number SYS_lstat_extended)
+			(syscall-number SYS_mkdir_extended)
+			(syscall-number SYS_mkdirat)
+			(syscall-number SYS_mremap_encrypted)
+			(syscall-number SYS_pathconf)
+			(syscall-number SYS_pread_nocancel)
+			(syscall-number SYS_preadv)
+			(syscall-number SYS_preadv_nocancel)
+			(syscall-number SYS_proc_rlimit_control)
+			(syscall-number SYS_process_policy)
+			(syscall-number SYS_psynch_rw_downgrade)
+			(syscall-number SYS_psynch_rw_longrdlock)
+			(syscall-number SYS_psynch_rw_unlock2)
+			(syscall-number SYS_psynch_rw_upgrade)
+			(syscall-number SYS_psynch_rw_yieldwrlock)
+			(syscall-number SYS_readlink)
+			(syscall-number SYS_readv)
+			(syscall-number SYS_readv_nocancel)
+			(syscall-number SYS_rmdir)
+			(syscall-number SYS_sendmsg)
+			(syscall-number SYS_sendmsg_nocancel)
+			(syscall-number SYS_sendto)
+			(syscall-number SYS_sendto_nocancel)
+			(syscall-number SYS_setattrlistat)
+			(syscall-number SYS_setrlimit)
+			(syscall-number SYS_sigaltstack)
+			(syscall-number SYS_sigpending)
+			(syscall-number SYS_sigreturn)
+			(syscall-number SYS_sigsuspend)
+			(syscall-number SYS_stat)
+			(syscall-number SYS_stat64_extended)
+			(syscall-number SYS_stat_extended)
+			(syscall-number SYS_statfs)
+			(syscall-number SYS_statfs64)
+			(syscall-number SYS_umask)
+		)
+	)
+)
+
+(deny syscall-mach)
+(allow syscall-mach
+	(machtrap-number
+		MSC__kernelrpc_mach_port_allocate_trap
+		MSC__kernelrpc_mach_port_construct_trap
+		MSC__kernelrpc_mach_port_deallocate_trap
+		MSC__kernelrpc_mach_port_destruct_trap
+		MSC__kernelrpc_mach_port_extract_member_trap
+		MSC__kernelrpc_mach_port_get_attributes_trap
+		MSC__kernelrpc_mach_port_guard_trap
+		MSC__kernelrpc_mach_port_insert_member_trap
+		MSC__kernelrpc_mach_port_insert_right_trap
+		MSC__kernelrpc_mach_port_mod_refs_trap
+		MSC__kernelrpc_mach_port_request_notification_trap
+		MSC__kernelrpc_mach_port_type_trap
+		MSC__kernelrpc_mach_vm_allocate_trap
+		MSC__kernelrpc_mach_vm_deallocate_trap
+		MSC__kernelrpc_mach_vm_map_trap
+		MSC__kernelrpc_mach_vm_protect_trap
+		MSC__kernelrpc_mach_vm_purgable_control_trap
+		MSC_host_create_mach_voucher_trap
+		MSC_host_self_trap
+		MSC_mach_generate_activity_id
+		MSC_mach_msg2_trap
+		MSC_mach_reply_port
+		MSC_mach_timebase_info_trap
+		MSC_mach_voucher_extract_attr_recipe_trap
+		MSC_mk_timer_create
+		MSC_semaphore_signal_trap
+		MSC_semaphore_timedwait_trap
+		MSC_semaphore_wait_trap
+		MSC_syscall_thread_switch
+		MSC_task_self_trap
+		MSC_thread_get_special_reply_port
+		MSC_thread_self_trap)
+)
+
+(deny syscall-mig)
+(allow syscall-mig
+	(kernel-mig-routine
+		host_info
+		host_get_io_master
+		host_get_clock_service
+		host_request_notification
+		host_get_special_port
+		clock_get_time
+		mach_exception_raise
+		io_object_conforms_to
+		io_iterator_next
+		io_registry_create_iterator
+		io_registry_entry_from_path
+		io_registry_entry_get_name
+		io_registry_entry_get_property_bytes
+		io_connect_method
+		io_server_version
+		io_service_get_matching_service_bin
+		io_service_get_matching_services_bin
+		io_registry_entry_get_property_bin_buf
+		mach_port_get_refs
+		mach_port_request_notification
+		mach_port_set_attributes
+		mach_port_get_context_from_user
+		mach_port_is_connection_for_service
+		mach_ports_lookup
+		task_info_from_user
+		task_get_special_port_from_user
+		task_set_special_port
+		semaphore_create
+		semaphore_destroy
+		thread_info
+		thread_policy_set
+		vm_copy
+		mach_make_memory_entry_64
+		mach_vm_copy
+		mach_vm_map_external
+		_mach_make_memory_entry
+		task_restartable_ranges_register
+		task_restartable_ranges_synchronize)
+)
+
+(allow sysctl-read)
+
+(deny system-fcntl)
+(allow system-fcntl
+	(fcntl-command F_ADDFILESIGS_RETURN F_CHECK_LV F_GETPATH)
+)
+
+(deny system-memorystatus-control)
+
+(deny system-necp-client-action)
+
+(deny system-privilege)
+(deny system-privilege
+	(with no-report)
+	(privilege-id PRIV_GLOBAL_PROC_INFO)
+)
+(deny system-privilege)

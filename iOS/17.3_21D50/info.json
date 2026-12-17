@@ -1,0 +1,20 @@
+{
+  "os": "iOS",
+  "version": "17.3",
+  "build": "21D50",
+  "device": "iPhone16,1",
+  "device_name": "iPhone 15 Pro",
+  "boards": [
+    "D83AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2024WinterFCS/fullrestores/042-81176/3A594851-FB4A-4C4F-A6BC-B1D8B3E2F548/iPhone16,1_17.3_21D50_Restore.ipsw",
+  "kernelcache": "kernelcache.release.iphone16",
+  "kernel_sha256": "1b956bca86c58a0bafc603bdbbde4634c9f27b639321bb95f36a769f547a5049",
+  "darwin_version": "Darwin Kernel Version 23.3.0: Wed Dec 20 17:32:00 PST 2023; root:xnu-10002.82.4~3/RELEASE_ARM64_T8122",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.724, BuildCommit: 9fc5d7937fd2dd9641c74ab76661c86655f0e533",
+  "decompiler": "ipsw sb",
+  "profile_count": 272,
+  "operations_override": "ipsw 연산 목록이 헤더와 맞지 않아 커널 문자열에서 읽은 목록을 --operations 로 사용",
+  "operation_count": 195
+}

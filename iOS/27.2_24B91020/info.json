@@ -1,0 +1,17 @@
+{
+  "os": "iOS",
+  "version": "27.2",
+  "build": "24B91020",
+  "device": "iPhone19,4",
+  "device_name": "iPhone Duo",
+  "boards": [
+    "V68AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/8d0335dc-f553-4d16-b07b-28951fde8f9e/iPhone19,4_27.2_24B91020_Restore.ipsw",
+  "kernelcache": "kernelcache.release.v6x-pandia",
+  "kernel_sha256": "13f15d9569a840202293d5c701fd46f5f4ac4cf6c3217d0a09fb205f0fd1439b",
+  "darwin_version": "Darwin Kernel Version 27.2.0: Tue Oct 13 23:50:12 PDT 2026; root:xnu-13432.52.2~7/RELEASE_ARM64_T8160",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.724, BuildCommit: 9fc5d7937fd2dd9641c74ab76661c86655f0e533",
+  "profile_count": 293
+}

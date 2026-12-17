@@ -1,0 +1,17 @@
+{
+  "os": "iOS",
+  "version": "27.0",
+  "build": "24A437",
+  "device": "iPhone19,2",
+  "device_name": "iPhone 18 Pro",
+  "boards": [
+    "V63AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/0f4c05a9-05f9-472c-a2ec-d7046fe0872b/iPhone19,2_27.0_24A437_Restore.ipsw",
+  "kernelcache": "kernelcache.release.v6x-pandia",
+  "kernel_sha256": "a67e89ace6bd13ce0b5167dad3128e485323519db8402da8ad2be5757f3ea361",
+  "darwin_version": "Darwin Kernel Version 27.0.0: Thu Aug 13 21:41:52 PDT 2026; root:xnu-13432.2.10~2/RELEASE_ARM64_T8160",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.724, BuildCommit: 9fc5d7937fd2dd9641c74ab76661c86655f0e533",
+  "profile_count": 293
+}

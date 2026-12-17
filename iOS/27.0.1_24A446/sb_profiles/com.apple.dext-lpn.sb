@@ -1,0 +1,119 @@
+(version 1)
+(%extends-builtin "com.apple.dext")
+(disable-callouts)
+
+;; (default) inherited from parent profile "com.apple.dext"
+
+(allow asr-parser-enter)
+
+(allow coalition-info)
+
+(allow consume-extension)
+
+(allow file-graft)
+
+(allow file-lock)
+
+(allow file-ungraft)
+
+(deny file-write-setugid)
+
+(allow fs-info)
+
+(allow isp-command-send)
+
+(deny job-creation)
+
+(allow mach-derive-port)
+
+(allow mach-task-exception-port-set)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow mach-task-special-port*)
+
+(allow necp-client-open)
+
+(allow network-inbound)
+
+(allow network-bind)
+
+(allow network-outbound)
+
+(allow process-codesigning)
+
+(allow process-info-sandbox-container)
+
+(allow process-iopolicy*)
+
+(allow sandbox-check)
+
+(allow signal
+	(target self)
+)
+
+(allow socket-ioctl)
+
+(allow syscall-unix
+	(syscall-number
+		SYS_exit
+		SYS_getpid
+		SYS_getuid
+		SYS_kill
+		SYS_getgid
+		SYS_ioctl
+		SYS_umask
+		SYS_connect
+		SYS_bind
+		SYS_getumask
+		SYS_issetugid
+		SYS___pthread_kill
+		SYS_connect_nocancel
+		SYS_guarded_close_np
+		SYS_connectx
+		SYS_necp_open
+		SYS_necp_client_action
+		SYS___nexus_open
+		SYS___nexus_set_opt
+		SYS___channel_open
+		SYS___channel_get_info
+		SYS___channel_sync
+		SYS_terminate_with_payload
+		SYS_abort_with_payload)
+)
+
+(allow syscall-mach
+	(machtrap-number
+		MSC_semaphore_signal_trap
+		MSC_semaphore_wait_trap
+		MSC_semaphore_timedwait_trap
+		MSC__exclaves_ctl_trap)
+)
+
+(allow syscall-mig)
+
+(allow system-info
+	(info-type "net.link.addr")
+)
+
+(deny system-kas-info)
+
+(allow system-memorystatus-control)
+
+(allow system-necp-client-action)
+
+(allow system-privilege)
+
+(allow exception-entitlement)
+
+(allow process-exec-update-label)
