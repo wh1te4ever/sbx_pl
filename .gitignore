@@ -1,0 +1,4 @@
+.DS_Store
+iOS/*/kernels/*
+macOS/*/kernels/*
+/third_party
