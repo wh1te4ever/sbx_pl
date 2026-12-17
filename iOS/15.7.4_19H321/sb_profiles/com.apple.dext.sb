@@ -1,0 +1,81 @@
+(version 1)
+(deny default)
+(allow file-ioctl
+	(literal "/dev/dtracehelper"))
+(allow file-map-executable
+	(require-any (subpath "/System/DriverKit/usr/lib")
+(subpath "/System/DriverKit/System/Library/dyld")
+(subpath "/System/DriverKit/System/Library/Frameworks")
+(subpath "/System/DriverKit/System/Library/PrivateFrameworks"))
+	(extension "com.apple.sandbox.executable"))
+(allow file-read*
+	(literal "/dev/null")
+	(extension "com.apple.sandbox.executable")
+	(require-any (literal "/usr/lib/dyld")
+(literal "/System")
+(subpath "/System/DriverKit")
+(literal "/System/Library"))
+	(literal "/dev/urandom")
+	(literal "/")
+	(subpath "/private/var/db/timezone")
+	(literal "/dev/random")
+	(literal "/dev/dtracehelper")
+	(subpath "/System/Library/Frameworks")
+	(literal "/dev/zero")
+	(require-all
+		(literal "/private/var/cores/")
+		(vnode-type REGULAR-FILE)))
+(allow file-read-metadata
+	(require-any (literal "/var")
+(literal "/etc")
+(literal "/tmp"))
+	(literal "/private/etc/localtime"))
+(allow file-test-existence
+	(require-any (literal "/var")
+(literal "/etc")
+(literal "/tmp"))
+	(require-any (literal "/usr/lib/dyld")
+(literal "/System")
+(subpath "/System/DriverKit")
+(literal "/System/Library"))
+	(literal "/dev/urandom")
+	(literal "/private/etc/localtime")
+	(subpath "/private/var/db/timezone")
+	(literal "/")
+	(subpath "/System/Library/Frameworks")
+	(literal "/dev/random")
+	(subpath "/private/var/cores")
+	(extension "com.apple.sandbox.executable"))
+(allow file-write-create
+	(require-all
+		(literal "/private/var/cores")
+		(vnode-type DIRECTORY))
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(literal "/private/var/cores/")))
+(allow file-write-data
+	(literal "/dev/dtracehelper")
+	(literal "/dev/null")
+	(literal "/dev/zero"))
+(allow iokit-open-user-client
+	(iokit-user-client-class "IOUserServer"))
+(allow iokit-open-service
+	(iokit-user-client-class "IOPlatformExpert")
+	(iokit-user-client-class "IOPlatformExpertDevice"))
+(allow mach-derive-port)
+(allow mach-kernel-endpoint)
+(allow mach-task-inspect
+	(target self))
+(allow necp-client-open)
+(allow syscall-unix
+	(syscall-number SYS_exit SYS_read SYS_write SYS_open SYS_close SYS_getpid SYS_getuid SYS_geteuid SYS_access SYS_getppid SYS_sigprocmask SYS_ioctl SYS_munmap SYS_mprotect SYS_madvise SYS_getgroups SYS_getpgrp SYS_fcntl SYS_gettimeofday SYS_pread SYS_csops SYS_csops_audittoken SYS_kdebug_typefilter SYS_kdebug_trace_string SYS_kdebug_trace64 SYS_pathconf SYS_getrlimit SYS_mmap SYS_lseek SYS_sysctl SYS_getattrlist SYS_sysctlbyname SYS_gettid SYS_shared_region_check_np SYS_psynch_mutexwait SYS_psynch_mutexdrop SYS_psynch_cvbroad SYS_psynch_cvsignal SYS_psynch_cvwait SYS_psynch_rw_unlock SYS_psynch_cvclrprepost SYS_process_policy SYS_issetugid SYS___pthread_kill SYS___pthread_sigmask SYS___disable_threadsignal SYS___semwait_signal SYS_proc_info SYS_stat64 SYS_fstat64 SYS_lstat64 SYS_statfs64 SYS_getauid SYS_getaudit_addr SYS_bsdthread_create SYS_bsdthread_terminate SYS_bsdthread_register SYS_workq_open SYS_workq_kernreturn 372 SYS_kevent_qos SYS_kevent_id SYS___mac_syscall SYS_read_nocancel SYS_write_nocancel SYS_open_nocancel SYS_close_nocancel SYS_sigsuspend_nocancel SYS___semwait_signal_nocancel SYS_fsgetpath SYS_openat SYS_bsdthread_ctl SYS_csrctl SYS_work_interval_ctl SYS_getentropy SYS_ulock_wait SYS_ulock_wake SYS_abort_with_payload SYS_kqueue_workloop_ctl SYS_log_data SYS_shared_region_map_and_slide_2_np SYS_ulock_wait2))
+(allow syscall-mach
+	(machtrap-number MSC__kernelrpc_mach_vm_allocate_trap MSC__kernelrpc_mach_vm_purgable_control_trap MSC__kernelrpc_mach_vm_deallocate_trap MSC__kernelrpc_mach_vm_protect_trap MSC__kernelrpc_mach_vm_map_trap MSC__kernelrpc_mach_port_allocate_trap MSC__kernelrpc_mach_port_deallocate_trap MSC__kernelrpc_mach_port_mod_refs_trap MSC__kernelrpc_mach_port_move_member_trap MSC__kernelrpc_mach_port_insert_right_trap MSC__kernelrpc_mach_port_insert_member_trap MSC__kernelrpc_mach_port_extract_member_trap MSC__kernelrpc_mach_port_construct_trap MSC__kernelrpc_mach_port_destruct_trap MSC_mach_reply_port MSC_thread_self_trap MSC_task_self_trap MSC_host_self_trap MSC_mach_msg_trap MSC_mach_msg_overwrite_trap MSC__kernelrpc_mach_port_get_attributes_trap MSC__kernelrpc_mach_port_guard_trap MSC__kernelrpc_mach_port_unguard_trap MSC__kernelrpc_mach_port_type_trap MSC__kernelrpc_mach_port_request_notification_trap MSC_mach_timebase_info_trap MSC_iokit_user_client_trap))
+(allow sysctl-read)
+(allow system-fcntl
+	(fcntl-command F_CHECK_LV)
+	(fcntl-command F_ADDFILESIGS_RETURN)
+	(fcntl-command F_GETPATH))
+(allow system-memorystatus-control)
+(allow system-necp-client-action)
+(allow system-privilege)

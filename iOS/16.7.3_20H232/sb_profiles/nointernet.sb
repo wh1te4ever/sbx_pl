@@ -1,0 +1,9 @@
+(version 1)
+(allow default)
+
+(deny file-write-setugid)
+
+(deny network*
+	(with no-report)
+	(local ip "*:*")
+)

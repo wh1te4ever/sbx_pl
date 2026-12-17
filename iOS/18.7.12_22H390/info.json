@@ -1,0 +1,17 @@
+{
+  "os": "iOS",
+  "version": "18.7.12",
+  "build": "22H390",
+  "device": "iPhone11,8",
+  "device_name": "iPhone XR",
+  "boards": [
+    "N841AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2026WinterFCS/7b3a838f-2dfe-483b-836e-1664594ec9a2/iPhone11,8_18.7.12_22H390_Restore.ipsw",
+  "kernelcache": "kernelcache.release.iphone11b",
+  "kernel_sha256": "c047282abca0b38c4eb4d370355a274d7454ed392a1f1ef98e4b34081c5a2249",
+  "darwin_version": "Darwin Kernel Version 24.6.0: Tue Jul 21 20:50:11 PDT 2026; root:xnu-11417.140.69.706.66~1/RELEASE_ARM64_T8020",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.724, BuildCommit: 9fc5d7937fd2dd9641c74ab76661c86655f0e533",
+  "profile_count": 282
+}

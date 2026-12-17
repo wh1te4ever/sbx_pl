@@ -1,0 +1,18 @@
+{
+  "os": "iOS",
+  "version": "14.0.1",
+  "build": "18A393",
+  "device": "iPhone12,8",
+  "device_name": "iPhone SE (2nd generation)",
+  "boards": [
+    "D79AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2020SummerFCS/fullrestores/001-50299/3C983AC0-7A7D-4FB7-943A-AE00886C1714/iPhone12,8_14.0.1_18A393_Restore.ipsw",
+  "kernelcache": "kernelcache.release.iphone12c",
+  "kernel_sha256": "5e40d28d18456f7c0fa31ad11da496363ef7b138f5fa69891b220f8e8418c639",
+  "darwin_version": "Darwin Kernel Version 20.0.0: Fri Aug 28 23:07:15 PDT 2020; root:xnu-7195.0.46~9/RELEASE_ARM64_T8030",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.724, BuildCommit: 9fc5d7937fd2dd9641c74ab76661c86655f0e533",
+  "decompiler": "SandBlaster (cellebrite-labs/sandblaster 7ee67c0 + sandblaster_legacy.patch)",
+  "profile_count": 238
+}

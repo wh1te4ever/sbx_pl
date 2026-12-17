@@ -1,0 +1,18 @@
+{
+  "os": "iOS",
+  "version": "15.7.1",
+  "build": "19H117",
+  "device": "iPhone14,6",
+  "device_name": "iPhone SE (3rd generation)",
+  "boards": [
+    "D49AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2022FallFCS/fullrestores/012-94966/59592E12-6BAD-4BCB-BD92-5C48AE5B0A50/iPhone14,6_15.7.1_19H117_Restore.ipsw",
+  "kernelcache": "kernelcache.release.iphone14c",
+  "kernel_sha256": "ca40e93546503d3527ef6236509ff9bd8b8c147032200e7cd0a03700b28d9db4",
+  "darwin_version": "Darwin Kernel Version 21.6.0: Thu Sep 29 22:46:31 PDT 2022; root:xnu-8020.241.8~1/RELEASE_ARM64_T8110",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.724, BuildCommit: 9fc5d7937fd2dd9641c74ab76661c86655f0e533",
+  "decompiler": "SandBlaster (cellebrite-labs/sandblaster 7ee67c0 + sandblaster_legacy.patch)",
+  "profile_count": 264
+}

@@ -1,0 +1,18 @@
+{
+  "os": "iOS",
+  "version": "26.7.3",
+  "build": "23H131",
+  "device": "iPhone14,6",
+  "device_name": "iPhone SE (3rd generation)",
+  "boards": [
+    "D49AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/40dfb1b7-d46f-4c32-850d-c56dd4790545/com_apple_MobileAsset_SoftwareUpdate/de2ab97a5e6666628957e7ec922452d945bf4c39.zip",
+  "kernelcache": "kernelcache.release.iphone14c",
+  "kernel_sha256": "c87d5544a7d8d6d6af8f5afdf1463c5fe1a7ac156ea47ebda78b520f7e131446",
+  "darwin_version": "Darwin Kernel Version 25.6.0: Thu Oct  8 22:46:12 PDT 2026; root:xnu-12377.162.13.701.45~1/RELEASE_ARM64_T8110",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.724, BuildCommit: 9fc5d7937fd2dd9641c74ab76661c86655f0e533",
+  "firmware_type": "OTA",
+  "profile_count": 288
+}

@@ -1,0 +1,17 @@
+{
+  "os": "iOS",
+  "version": "16.7.16",
+  "build": "20H392",
+  "device": "iPhone10,6",
+  "device_name": "iPhone X (GSM)",
+  "boards": [
+    "D221AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2025FallFCS/fullrestores/122-77006/1158E502-D76D-4226-AA06-ED5E30CD1111/iPhone10,3,iPhone10,6_16.7.16_20H392_Restore.ipsw",
+  "kernelcache": "kernelcache.release.iphone10b",
+  "kernel_sha256": "2ec297bac95bcba01046fd0148e97e7e5885c05a6c18827f39f534ba375c1221",
+  "darwin_version": "Darwin Kernel Version 22.6.0: Tue Jul  2 20:47:35 PDT 2024; root:xnu-8796.142.1.703.8~1/RELEASE_ARM64_T8015",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.724, BuildCommit: 9fc5d7937fd2dd9641c74ab76661c86655f0e533",
+  "profile_count": 273
+}

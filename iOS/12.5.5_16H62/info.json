@@ -1,0 +1,18 @@
+{
+  "os": "iOS",
+  "version": "12.5.5",
+  "build": "16H62",
+  "device": "iPhone7,2",
+  "device_name": "iPhone 6",
+  "boards": [
+    "N61AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2021WinterFCS/fullrestores/002-05562/4D42F753-2B07-4A1C-A3D0-B3EE323A4A29/iPhone_4.7_12.5.5_16H62_Restore.ipsw",
+  "kernelcache": "kernelcache.release.iphone7",
+  "kernel_sha256": "69bf5b050cca0a7ad4243c3982c61cc5a5ba2d4614805d5e00dd11e65e96037b",
+  "darwin_version": "Darwin Kernel Version 18.7.0: Thu Sep 16 20:47:11 PDT 2021; root:xnu-4903.272.4~1/RELEASE_ARM64_T7000",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.724, BuildCommit: 9fc5d7937fd2dd9641c74ab76661c86655f0e533",
+  "decompiler": "SandBlaster (cellebrite-labs/sandblaster 7ee67c0 + sandblaster_legacy.patch)",
+  "profile_count": 193
+}

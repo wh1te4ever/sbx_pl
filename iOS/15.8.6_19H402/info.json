@@ -1,0 +1,18 @@
+{
+  "os": "iOS",
+  "version": "15.8.6",
+  "build": "19H402",
+  "device": "iPhone9,4",
+  "device_name": "iPhone 7 Plus (GSM)",
+  "boards": [
+    "D111AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2025SpringFCS/fullrestores/047-40924/686B57C7-DF49-4350-89B6-FB79292222A8/iPhone_5.5_P3_15.8.6_19H402_Restore.ipsw",
+  "kernelcache": "kernelcache.release.iphone9",
+  "kernel_sha256": "3f5fd4f12b2c50c6ce375b7caca6b8f93006a79426b3ae53c690b7211280c728",
+  "darwin_version": "Darwin Kernel Version 21.6.0: Sun Oct 15 00:18:06 PDT 2023; root:xnu-8020.241.42~8/RELEASE_ARM64_T8010",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.724, BuildCommit: 9fc5d7937fd2dd9641c74ab76661c86655f0e533",
+  "decompiler": "SandBlaster (cellebrite-labs/sandblaster 7ee67c0 + sandblaster_legacy.patch)",
+  "profile_count": 264
+}

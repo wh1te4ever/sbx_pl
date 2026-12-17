@@ -1,0 +1,18 @@
+{
+  "os": "iOS",
+  "version": "18.7.8",
+  "build": "22H352",
+  "device": "iPhone14,6",
+  "device_name": "iPhone SE (3rd generation)",
+  "boards": [
+    "D49AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2026WinterFCS/patches/122-58492/1B9640B5-8E77-47E0-8B43-9D90083DDA93/com_apple_MobileAsset_SoftwareUpdate/2903fe5358feb540faf53e116a1bb9db61f833c2.zip",
+  "kernelcache": "kernelcache.release.iphone14c",
+  "kernel_sha256": "a21191f1d54596873b413867fa7f254a2b2bbc086a78f0b393201cfef7fe9fe6",
+  "darwin_version": "Darwin Kernel Version 24.6.0: Wed Mar  4 22:15:14 PST 2026; root:xnu-11417.140.69.706.9~1/RELEASE_ARM64_T8110",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.724, BuildCommit: 9fc5d7937fd2dd9641c74ab76661c86655f0e533",
+  "firmware_type": "OTA",
+  "profile_count": 280
+}

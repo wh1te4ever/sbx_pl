@@ -1,0 +1,18 @@
+{
+  "os": "iOS",
+  "version": "16.7.2",
+  "build": "20H115",
+  "device": "iPhone15,3",
+  "device_name": "iPhone 14 Pro Max",
+  "boards": [
+    "D74AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2023FallFCS/patches/042-46744/5760D96F-E674-4FE7-A96E-DFF3DD723ED7/com_apple_MobileAsset_SoftwareUpdate/be1a7a114bd5a6e638e5737cca0ecf63f75a9876.zip",
+  "kernelcache": "kernelcache.release.iphone15",
+  "kernel_sha256": "14a88057782d42c75e3aced9de2a640cf619967b10838f374398fb0ddf1bf45e",
+  "darwin_version": "Darwin Kernel Version 22.6.0: Wed Oct  4 21:56:32 PDT 2023; root:xnu-8796.142.1.701.11~1/RELEASE_ARM64_T8120",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.724, BuildCommit: 9fc5d7937fd2dd9641c74ab76661c86655f0e533",
+  "firmware_type": "OTA",
+  "profile_count": 273
+}

@@ -1,0 +1,18 @@
+{
+  "os": "iOS",
+  "version": "12.1.3",
+  "build": "16D39",
+  "device": "iPhone10,4",
+  "device_name": "iPhone 8 (GSM)",
+  "boards": [
+    "D201AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2019WinterFCS/fullrestores/041-16903/7C3A617C-15ED-11E9-9872-7E55B489F907/iPhone_4.7_P3_12.1.3_16D39_Restore.ipsw",
+  "kernelcache": "kernelcache.release.iphone10",
+  "kernel_sha256": "cb0abab630d562174c09f0706f9a7cdab1fbe2353106294fa88bb50720e94cc6",
+  "darwin_version": "Darwin Kernel Version 18.2.0: Wed Dec 19 20:28:53 PST 2018; root:xnu-4903.242.2~1/RELEASE_ARM64_T8015",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.724, BuildCommit: 9fc5d7937fd2dd9641c74ab76661c86655f0e533",
+  "decompiler": "SandBlaster (cellebrite-labs/sandblaster 7ee67c0 + sandblaster_legacy.patch)",
+  "profile_count": 193
+}
