@@ -1,0 +1,18 @@
+{
+  "os": "iOS",
+  "version": "17.0",
+  "build": "21A331",
+  "device": "iPhone16,1",
+  "device_name": "iPhone 15 Pro",
+  "boards": [
+    "D83AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2023FallFCS/patches/042-53582/C2FFB89A-C17C-4F47-9801-1D94D9E2699A/com_apple_MobileAsset_SoftwareUpdate/e5daa4b8a74b69cfbea11c5bbe192f5fe3c36d25.zip",
+  "kernelcache": "kernelcache.release.iphone16",
+  "kernel_sha256": "e9115efd9a9c998e33794bda5f2dacd61d061e5fa7d3b437a4c022d0a8e15f26",
+  "darwin_version": "Darwin Kernel Version 23.0.0: Thu Aug 24 20:18:51 PDT 2023; root:xnu-10002.2.11~1/RELEASE_ARM64_T8122",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.724, BuildCommit: 9fc5d7937fd2dd9641c74ab76661c86655f0e533",
+  "firmware_type": "OTA",
+  "profile_count": 272
+}

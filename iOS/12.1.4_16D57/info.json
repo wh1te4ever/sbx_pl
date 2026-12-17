@@ -1,0 +1,20 @@
+{
+  "os": "iOS",
+  "version": "12.1.4",
+  "build": "16D57",
+  "device": "iPhone10,2",
+  "device_name": "iPhone 8 Plus (CDMA)",
+  "boards": [
+    "D21AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2019WinterFCS/fullrestores/041-39189/31D95442-292C-11E9-ADB7-2B11412B0A59/iPhone_5.5_P3_12.1.4_16D57_Restore.ipsw",
+  "kernelcache": "kernelcache.release.iphone10",
+  "kernel_sha256": "8b0c12f26a378d719e0effb39d151e11495b9e7ff4bc9c78b8444445e2e01dad",
+  "darwin_version": "Darwin Kernel Version 18.2.0: Wed Dec 19 20:28:53 PST 2018; root:xnu-4903.242.2~1/RELEASE_ARM64_T8015",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.763, BuildCommit: ab0a547e4efc722ec57eff055acf183dc29a1a9f",
+  "requested_device": "iPhone11,2",
+  "note": "iPhone11,2 (iPhone XS): IPSW unavailable (HTTP 403); the profiles come from the same build's kernelcache of iPhone10,2 (iPhone 8 Plus (CDMA))",
+  "decompiler": "SandBlaster (cellebrite-labs/sandblaster 7ee67c0 + sandblaster_legacy.patch)",
+  "profile_count": 193
+}
