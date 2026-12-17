@@ -1,0 +1,18 @@
+{
+  "os": "iOS",
+  "version": "14.5",
+  "build": "18E199",
+  "device": "iPhone13,3",
+  "device_name": "iPhone 12 Pro",
+  "boards": [
+    "D53pAP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2021SpringFCS/fullrestores/071-17714/FE3F021A-A4C3-41EB-BCB6-C5F0787E57E6/iPhone13,2,iPhone13,3_14.5_18E199_Restore.ipsw",
+  "kernelcache": "kernelcache.release.iphone13",
+  "kernel_sha256": "0d7d133818e4189926a527be03278bcfcf02ac0f081ecc82e5c33faf5baedf04",
+  "darwin_version": "Darwin Kernel Version 20.4.0: Sun Feb 28 21:05:09 PST 2021; root:xnu-7195.100.367~3/RELEASE_ARM64_T8101",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.763, BuildCommit: ab0a547e4efc722ec57eff055acf183dc29a1a9f",
+  "decompiler": "SandBlaster (cellebrite-labs/sandblaster 7ee67c0 + sandblaster_legacy.patch)",
+  "profile_count": 247
+}

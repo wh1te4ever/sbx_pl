@@ -1,0 +1,18 @@
+{
+  "os": "macOS",
+  "version": "12.4",
+  "build": "21F79",
+  "device": "Macmini9,1",
+  "device_name": "Mac mini (M1, Late 2020)",
+  "boards": [
+    "J274AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2022SpringFCS/fullrestores/012-06874/9CECE956-D945-45E2-93E9-4FFDC81BB49A/UniversalMac_12.4_21F79_Restore.ipsw",
+  "kernelcache": "kernelcache.release.mac13g",
+  "kernel_sha256": "e9c744496e0dfdf2380e3dabd0b194c985990660ef186557cac4d99ccdaf7823",
+  "darwin_version": "Darwin Kernel Version 21.5.0: Tue Apr 26 21:08:29 PDT 2022; root:xnu-8020.121.3~4/RELEASE_ARM64_T8101",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.763, BuildCommit: ab0a547e4efc722ec57eff055acf183dc29a1a9f",
+  "decompiler": "SandBlaster (cellebrite-labs/sandblaster 7ee67c0 + sandblaster_legacy.patch)",
+  "profile_count": 14
+}

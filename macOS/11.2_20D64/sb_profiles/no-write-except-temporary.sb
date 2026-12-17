@@ -1,0 +1,8 @@
+(version 1)
+(allow default)
+(deny file-write*
+	(require-all (require-not (subpath "/private/tmp"))
+(require-not (subpath "/private/var/tmp"))
+(require-not (regex #"/private/var/folders/[^/]+/[^/]+/-tmp-/?"))))
+(deny file-write-setugid)
+(deny storage-class-map)

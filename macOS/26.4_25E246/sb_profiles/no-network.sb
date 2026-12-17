@@ -1,0 +1,10 @@
+(version 1)
+(allow default)
+
+(deny file-write-setugid)
+
+(deny network*)
+
+(deny system-kas-info)
+
+(deny system-socket)

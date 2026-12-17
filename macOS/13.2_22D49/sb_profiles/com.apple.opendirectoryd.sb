@@ -1,0 +1,123 @@
+(version 1)
+(disable-callouts)
+
+(allow default)
+
+(deny file-write*
+	(require-all
+		(require-not (literal "/library/preferences/directoryservice/nisdomain"))
+		(require-any
+			(require-all
+				(require-not (mount-relative-path "/private/var/db/dslocal/nodes/default/"))
+				(require-not (mount-relative-path "/private/var/db/shadow/"))
+			)
+			(require-all
+				(vnode-type DIRECTORY)
+				(require-not (require-any
+					(literal "/private/var/folders/zz")
+					(literal "/private/var/folders/zz/zyxvpxvq6csfxvn_n0000000000000")
+					(literal "/private/var/folders/zz/zyxvpxvq6csfxvn_n0000000000000/t")
+					(literal "/private/var/folders/zz/zyxvpxvq6csfxvn_n0000000000000/t/com.apple.opendirectoryd")
+				))
+				(require-not (mount-relative-path "/private/var/db/dslocal/nodes/default/"))
+				(require-not (mount-relative-path "/private/var/db/shadow/"))
+			)
+		)
+	)
+)
+
+(deny file-write-data
+	(require-all
+		(require-not (require-any
+			(literal "/dev/null")
+			(literal "/dev/zero")
+		))
+		(require-not (literal "/dev/dtracehelper"))
+		(require-not (literal "/library/preferences/directoryservice/nisdomain"))
+		(require-any
+			(require-all
+				(require-not (mount-relative-path "/private/var/db/dslocal/nodes/default/"))
+				(require-not (mount-relative-path "/private/var/db/shadow/"))
+			)
+			(require-all
+				(vnode-type DIRECTORY)
+				(require-not (require-any
+					(literal "/private/var/folders/zz")
+					(literal "/private/var/folders/zz/zyxvpxvq6csfxvn_n0000000000000")
+					(literal "/private/var/folders/zz/zyxvpxvq6csfxvn_n0000000000000/t")
+					(literal "/private/var/folders/zz/zyxvpxvq6csfxvn_n0000000000000/t/com.apple.opendirectoryd")
+				))
+				(require-not (mount-relative-path "/private/var/db/dslocal/nodes/default/"))
+				(require-not (mount-relative-path "/private/var/db/shadow/"))
+			)
+		)
+	)
+)
+
+(deny file-write-setugid)
+
+(deny file-write-unlink
+	(require-all
+		(require-not (literal "/private/var/folders/zz/zyxvpxvq6csfxvn_n0000000000000/cleanup at startup/smremotefilesystemcache/var/db/dslocal/nodes/default/secureaccesstoken.plist"))
+		(require-any
+			(require-all
+				(require-not (literal "/library/preferences/directoryservice/nisdomain"))
+				(require-any
+					(require-all
+						(require-not (mount-relative-path "/private/var/db/dslocal/nodes/default/"))
+						(require-not (mount-relative-path "/private/var/db/shadow/"))
+					)
+					(require-all
+						(vnode-type DIRECTORY)
+						(require-not (require-any
+							(literal "/private/var/folders/zz")
+							(literal "/private/var/folders/zz/zyxvpxvq6csfxvn_n0000000000000")
+							(literal "/private/var/folders/zz/zyxvpxvq6csfxvn_n0000000000000/t")
+							(literal "/private/var/folders/zz/zyxvpxvq6csfxvn_n0000000000000/t/com.apple.opendirectoryd")
+						))
+						(require-not (mount-relative-path "/private/var/db/dslocal/nodes/default/"))
+						(require-not (mount-relative-path "/private/var/db/shadow/"))
+					)
+				)
+			)
+			(require-all
+				(subpath "/volumes/.timemachine/${any_uuid}")
+				(vnode-type DIRECTORY)
+				(require-not (regex #"^/[^/]+/[^/]+/[^/]+/[-0-9]+\.backup/[-0-9]+\.backup/[^/]+/private/var/db/dslocal/default/secureaccesstoken.plist$"))
+				(require-not (require-any
+					(literal "/private/var/folders/zz")
+					(literal "/private/var/folders/zz/zyxvpxvq6csfxvn_n0000000000000")
+					(literal "/private/var/folders/zz/zyxvpxvq6csfxvn_n0000000000000/t")
+					(literal "/private/var/folders/zz/zyxvpxvq6csfxvn_n0000000000000/t/com.apple.opendirectoryd")
+				))
+				(require-not (mount-relative-path "/private/var/db/dslocal/nodes/default/"))
+				(require-not (mount-relative-path "/private/var/db/shadow/"))
+			)
+		)
+	)
+)
+
+(deny job-creation)
+
+(deny mach-lookup
+	(with no-report)
+	(global-name "com.apple.CoreServices.coreservicesd")
+)
+
+(deny mach-priv-host-port
+	(with no-report)
+)
+
+(deny network-inbound)
+(allow network-inbound
+	(local udp "*:*")
+)
+
+(deny network-bind)
+(allow network-bind
+	(local ip "*:*")
+)
+
+(allow process-exec*
+	(require-not (process-path "/usr/libexec/opendirectoryd"))
+)

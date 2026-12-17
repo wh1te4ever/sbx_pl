@@ -1,0 +1,17 @@
+{
+  "os": "macOS",
+  "version": "15.1.1",
+  "build": "24B91",
+  "device": "Macmini9,1",
+  "device_name": "Mac mini (M1, Late 2020)",
+  "boards": [
+    "J274AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2024FallFCS/fullrestores/072-30094/44BD016F-6EE3-4EE5-8890-6F9AA008C537/UniversalMac_15.1.1_24B91_Restore.ipsw",
+  "kernelcache": "kernelcache.release.mac13g",
+  "kernel_sha256": "a7f7578519ab560c76601a8f5974963ffdeea46198ace06dfdbeea235383cd04",
+  "darwin_version": "Darwin Kernel Version 24.1.0: Thu Oct 10 21:05:14 PDT 2024; root:xnu-11215.41.3~2/RELEASE_ARM64_T8103",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.763, BuildCommit: ab0a547e4efc722ec57eff055acf183dc29a1a9f",
+  "profile_count": 14
+}

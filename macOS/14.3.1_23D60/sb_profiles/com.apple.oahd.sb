@@ -1,0 +1,177 @@
+(version 1)
+(deny default)
+
+(deny dynamic-code-generation)
+
+(allow file-ioctl
+	(literal "/dev/dtracehelper")
+)
+
+(deny file-map-executable)
+(allow file-map-executable
+	(require-any
+		(subpath "/system/cryptexes/app")
+		(subpath "/system/cryptexes/os")
+		(subpath "/system/volumes/preboot/cryptexes/app/system")
+		(subpath "/system/volumes/preboot/cryptexes/os")
+		(subpath "/usr/lib")
+	)
+)
+
+(allow file-read*
+	(require-any
+		(literal "/dev/dtracehelper")
+		(literal "/library/apple/usr/lib/librosettaaot.dylib")
+		(literal "/system")
+		(literal "/system/volumes")
+		(literal "/system/volumes/preboot")
+		(literal "/system/volumes/preboot/cryptexes")
+		(literal "/system/volumes/preboot/cryptexes/app")
+		(subpath "/")
+		(subpath "/library/preferences/logging")
+		(subpath "/private/var/db/timezone")
+		(subpath "/system/cryptexes/app")
+		(subpath "/system/cryptexes/os")
+		(subpath "/system/volumes/preboot/cryptexes/app/system")
+		(subpath "/system/volumes/preboot/cryptexes/os")
+		(subpath "/usr/lib")
+		(subpath "/usr/share")
+	)
+)
+
+(allow file-read-data
+	(require-any
+		(literal "/dev/dtracehelper")
+		(literal "/library/apple/usr/lib/librosettaaot.dylib")
+		(literal "/system")
+		(literal "/system/volumes")
+		(literal "/system/volumes/preboot")
+		(literal "/system/volumes/preboot/cryptexes")
+		(literal "/system/volumes/preboot/cryptexes/app")
+		(subpath "/")
+		(subpath "/library/preferences/logging")
+		(subpath "/private/var/db/oah")
+		(subpath "/private/var/db/timezone")
+		(subpath "/system/cryptexes/app")
+		(subpath "/system/cryptexes/os")
+		(subpath "/system/volumes/preboot/cryptexes/app/system")
+		(subpath "/system/volumes/preboot/cryptexes/os")
+		(subpath "/usr/lib")
+		(subpath "/usr/share")
+	)
+)
+
+(allow file-read-metadata
+	(require-any
+		(extension "com.apple.sandbox.executable")
+		(literal "/appleinternal")
+		(literal "/dev/dtracehelper")
+		(literal "/etc")
+		(literal "/library/apple/usr/lib/librosettaaot.dylib")
+		(literal "/library/apple/usr/libexec/oah/librosettaruntime")
+		(literal "/private/etc/localtime")
+		(literal "/system")
+		(literal "/system/volumes")
+		(literal "/system/volumes/preboot")
+		(literal "/system/volumes/preboot/cryptexes")
+		(literal "/system/volumes/preboot/cryptexes/app")
+		(literal "/var")
+		(subpath "/")
+		(subpath "/library/preferences/logging")
+		(subpath "/private/var/db/oah")
+		(subpath "/private/var/db/timezone")
+		(subpath "/system/cryptexes/app")
+		(subpath "/system/cryptexes/os")
+		(subpath "/system/volumes/preboot/cryptexes/app/system")
+		(subpath "/system/volumes/preboot/cryptexes/os")
+		(subpath "/usr/lib")
+		(subpath "/usr/share")
+	)
+)
+
+(allow file-write-create
+	(subpath "/private/var/db/oah")
+)
+
+(allow file-write-data
+	(require-any
+		(literal "/dev/dtracehelper")
+		(subpath "/private/var/db/oah")
+	)
+)
+
+(allow file-write-unlink
+	(subpath "/private/var/db/oah")
+)
+
+(deny iokit-get-properties)
+
+(allow ipc-posix-shm-read-data
+	(ipc-posix-name "apple.shm.notification_center")
+)
+
+(allow mach-kernel-endpoint)
+
+(allow mach-lookup
+	(require-any
+		(global-name "com.apple.analyticsd")
+		(global-name "com.apple.diagnosticd")
+		(global-name "com.apple.logd")
+		(global-name "com.apple.oahd-root-helper")
+		(global-name "com.apple.system.notification_center")
+	)
+)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow network-outbound
+	(require-any
+		(control-name "com.apple.flow-divert")
+		(literal "/private/var/run/syslog")
+	)
+)
+
+(deny nvram*)
+
+(allow process-exec*
+	(with no-sandbox)
+	(literal "/usr/libexec/rosetta/oahd-helper")
+)
+
+(allow process-fork)
+
+(deny process-info*)
+
+(allow process-info-codesignature)
+
+(allow process-info-listpids)
+
+(allow process-info-pidinfo)
+
+(allow signal
+	(target self)
+)
+
+(allow sysctl-read
+	(require-any
+		(sysctl-name "hw.ephemeral_storage")
+		(sysctl-name "kern.bootsessionuuid")
+		(sysctl-name "kern.info_hiding")
+		(sysctl-name "kern.maxproc")
+		(sysctl-name "kern.osvariant_status")
+		(sysctl-name "kern.osversion")
+		(sysctl-name "kern.secure_kernel")
+		(sysctl-name "sysctl.name2oid")
+		(sysctl-name "sysctl.oidfmt.*")
+	)
+)

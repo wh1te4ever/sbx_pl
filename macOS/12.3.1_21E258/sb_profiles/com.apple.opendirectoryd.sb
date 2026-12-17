@@ -1,0 +1,39 @@
+(version 1)
+(allow default)
+(deny file-write*
+	(require-all
+		(require-all (require-not (subpath "/system/volumes/iscpreboot"))
+(require-not (literal "/system/library/keychains/systemtrustsettings.plist"))
+(require-not (literal "/library/keychains/.fl"))
+(require-not (literal "/library/keychains/system.keychain"))
+(require-not (literal "/library/keychains/filevaultmaster.keychain"))
+(require-not (subpath "/library/preferences/opendirectory"))
+(require-not (subpath "/library/preferences/systemconfiguration"))
+(require-not (literal "/library/preferences/directoryservice/nisdomain"))
+(require-not (literal "/private/tmp/krb5cc_"))
+(require-not (literal "/private/etc/memberd.conf"))
+(require-not (literal "/private/etc/krb5.keytab"))
+(require-not (literal "/private/etc/defaultdomain"))
+(require-not (subpath "/private/var/yp"))
+(require-not (subpath "/private/var/db/shadow"))
+(require-not (subpath "/private/var/db/mds/system"))
+(require-not (subpath "/private/var/db/caches/opendirectory"))
+(require-not (subpath "/private/var/db/dslocal/nodes/default"))
+(require-not (subpath "/private/var/folders/zz/zyxvpxvq6csfxvn_n0000000000000/t/com.apple.opendirectoryd")))
+		(require-not (subpath "/private/var/db/dslocal/nodes/default"))
+		(require-not (subpath "/private/var/db/shadow"))))
+(deny file-write-setugid)
+(deny file-write-unlink
+	(require-all
+		(subpath-prefix "/volumes/.timemachine/${any_uuid}")
+		(require-not (regex #"$/[^/]+/[^/]+/[^/]+/[-0-9]+[.]backup/[-0-9]+[.]backup/[^/]+/private/var/db/dslocal/default/secureaccesstoken.plist$" #".+$/[^/]+/[^/]+/[^/]+/[-0-9]+[.]backup/[-0-9]+[.]backup/[^/]+/private/var/db/dslocal/default/secureaccesstoken.plist$"))
+		(subpath "/private/var/db/dslocal/nodes/default")
+		(subpath "/private/var/db/shadow")))
+(deny job-creation)
+(deny mach-lookup
+	(global-name "com.apple.CoreServices.coreservicesd"))
+(deny network-inbound
+	(require-not (local udp "*:*")))
+(deny network-bind
+	(require-not (local ip "*:*")))
+(deny storage-class-map)

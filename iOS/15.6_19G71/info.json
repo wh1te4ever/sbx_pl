@@ -1,0 +1,18 @@
+{
+  "os": "iOS",
+  "version": "15.6",
+  "build": "19G71",
+  "device": "iPhone14,2",
+  "device_name": "iPhone 13 Pro",
+  "boards": [
+    "D63AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2022SummerFCS/fullrestores/012-41767/A2EF8631-6FDA-4304-A66A-B516E9890DEB/iPhone14,2_15.6_19G71_Restore.ipsw",
+  "kernelcache": "kernelcache.release.iphone14",
+  "kernel_sha256": "d796b95d3a7671bbe50626316f957d368b49e3f323ccf8096846ba5597d1080d",
+  "darwin_version": "Darwin Kernel Version 21.6.0: Sat Jun 18 18:56:54 PDT 2022; root:xnu-8020.140.41~4/RELEASE_ARM64_T8110",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.763, BuildCommit: ab0a547e4efc722ec57eff055acf183dc29a1a9f",
+  "decompiler": "SandBlaster (cellebrite-labs/sandblaster 7ee67c0 + sandblaster_legacy.patch)",
+  "profile_count": 264
+}

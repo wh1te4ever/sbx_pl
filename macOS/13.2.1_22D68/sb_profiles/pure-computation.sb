@@ -1,0 +1,24 @@
+(version 1)
+(deny default)
+
+(deny mach-lookup
+	(global-name "com.apple.webkit.camera")
+)
+
+(allow mach-kernel-endpoint)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow signal
+	(target self)
+)

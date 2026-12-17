@@ -1,0 +1,328 @@
+(version 1)
+(disable-callouts)
+
+(deny default)
+
+(deny darwin-notification-post)
+
+(deny dynamic-code-generation)
+
+(deny file-clone)
+
+(allow file-ioctl
+	(literal "/dev/dtracehelper")
+)
+
+(deny file-link)
+
+(deny file-map-executable)
+(allow file-map-executable
+	(require-any
+		(subpath "/library/apple/system/library/frameworks")
+		(subpath "/library/apple/system/library/privateframeworks")
+		(subpath "/library/apple/usr/lib")
+		(subpath "/system/cryptexes/app")
+		(subpath "/system/cryptexes/os")
+		(subpath "/system/iossupport/system/library/frameworks")
+		(subpath "/system/iossupport/system/library/privateframeworks")
+		(subpath "/system/iossupport/system/library/subframeworks")
+		(subpath "/system/iossupport/usr/lib")
+		(subpath "/system/library/extensions")
+		(subpath "/system/library/frameworks")
+		(subpath "/system/library/privateframeworks")
+		(subpath "/system/library/subframeworks")
+		(subpath "/system/volumes/preboot/cryptexes/app/system")
+		(subpath "/system/volumes/preboot/cryptexes/incoming/os")
+		(subpath "/system/volumes/preboot/cryptexes/os")
+		(subpath "/usr/lib")
+	)
+)
+
+(allow file-read*)
+
+(allow file-write*
+	(require-any
+		(literal "/library/logs/diagnosticreports/trace-*")
+		(literal "/private/var/db/spindump/uuidtobinarylocations")
+		(subpath "/private/var/db/sandbox")
+	)
+)
+
+(allow file-write-create
+	(require-all
+		(subpath "/cores")
+		(vnode-type REGULAR-FILE)
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY)
+		(literal "/private/var/db/spindump")
+	)
+)
+(allow file-write-create
+	(require-any
+		(literal "/library/logs/diagnosticreports/trace-*")
+		(literal "/private/var/db/spindump/uuidtobinarylocations")
+		(subpath "/private/var/db/sandbox")
+	)
+)
+
+(allow file-write-data
+	(require-any
+		(literal "/dev/dtracehelper")
+		(literal "/dev/null")
+		(literal "/dev/zero")
+		(literal "/library/logs/diagnosticreports/trace-*")
+		(literal "/private/var/db/spindump/uuidtobinarylocations")
+		(subpath "/dev/fd")
+		(subpath "/private/var/db/sandbox")
+	)
+)
+
+(deny fs-quota*)
+
+(deny fs-snapshot-mount)
+
+(deny iokit-get-properties)
+
+(deny iokit-open-service)
+
+(allow ipc-posix-sem*
+	(ipc-posix-name "com.apple.sandboxd")
+)
+
+(allow ipc-posix-shm-read-data
+	(require-any
+		(ipc-posix-name "apple.cfprefs.*")
+		(ipc-posix-name "apple.shm.notification_center")
+	)
+)
+
+(deny mach-cross-domain-lookup)
+
+(allow mach-lookup
+	(require-all
+		(global-name "com.apple.osanalytics.osanalyticshelper")
+		(process-attribute is-platform-binary)
+	)
+)
+(allow mach-lookup
+	(require-all
+		(require-not (global-name "com.apple.internal.objc_trace"))
+		(require-any
+			(global-name "com.apple.cfprefsd.agent")
+			(global-name "com.apple.diagnosticd")
+			(global-name "com.apple.system.logger")
+			(global-name "com.apple.system.notification_center")
+			(global-name "com.apple.system.opendirectoryd.libinfo")
+			(local-name "com.apple.cfprefsd.agent")
+			(require-any
+				(global-name "com.apple.analyticsd.messagetracer")
+				(global-name "com.apple.appsleep")
+				(global-name "com.apple.bsd.dirhelper")
+				(global-name "com.apple.cfprefsd.daemon")
+				(global-name "com.apple.dt.automationmode.reader")
+				(global-name "com.apple.espd")
+				(global-name "com.apple.runningboard")
+				(global-name "com.apple.secinitd")
+				(global-name "com.apple.system.DirectoryService.libinfo_v1")
+			)
+			(require-any
+				(global-name "com.apple.system.opendirectoryd.membership")
+				(global-name "com.apple.trustd")
+				(global-name "com.apple.trustd.agent")
+				(global-name "com.apple.xpc.activity.unmanaged")
+			)
+		)
+	)
+)
+(allow mach-lookup
+	(require-any
+		(global-name "com.apple.AppSSO.service-xpc")
+		(global-name "com.apple.CoreServices.coreservicesd")
+		(global-name "com.apple.DiskArbitration.diskarbitrationd")
+		(global-name "com.apple.analyticsd")
+		(global-name "com.apple.coresymbolicationd")
+		(global-name "com.apple.distributed_notifications*")
+		(global-name "com.apple.logd")
+		(global-name "com.apple.logd.events")
+		(global-name "com.apple.lsd.mapdb")
+		(global-name "com.apple.metadata.mds")
+		(global-name "com.apple.oahd")
+		(global-name "com.apple.rtcreportingd")
+		(global-name "com.apple.system.DirectoryService.membership_v1")
+		(global-name "com.apple.system.opendirectoryd.api")
+		(global-name "com.apple.tccd")
+		(global-name "com.apple.tccd.system")
+		(global-name "com.apple.usymptomsd")
+	)
+)
+
+(allow mach-register
+	(local-name "*")
+)
+
+(allow mach-task-inspect)
+
+(allow mach-task-name)
+
+(allow mach-task-read)
+
+(deny necp-client-open)
+
+(allow network-outbound
+	(require-any
+		(control-name "com.apple.flow-divert")
+		(literal "/private/var/run/syslog")
+	)
+)
+
+(deny nvram*)
+
+(deny process-codesigning)
+(allow process-codesigning
+	(codesigning-operation
+		CS_OPS_STATUS
+		CS_OPS_ENTITLEMENTS_BLOB
+		CS_OPS_IDENTITY
+		CS_OPS_TEAMID
+		CS_OPS_DER_ENTITLEMENTS_BLOB)
+)
+
+(allow signal
+	(require-any
+		(signal-number 0)
+		(target self)
+	)
+)
+
+(deny socket-ioctl)
+
+(deny socket-option-get)
+
+(deny socket-option-set)
+
+(allow syscall*)
+
+(deny syscall-mig)
+(allow syscall-mig
+	(kernel-mig-routine
+		host_info
+		host_get_io_master
+		host_get_clock_service
+		host_request_notification
+		host_get_special_port
+		clock_get_time
+		mach_exception_raise
+		mach_exception_raise_state
+		mach_exception_raise_state_identity
+		io_registry_entry_from_path
+		io_server_version
+		mach_port_request_notification
+		mach_port_set_attributes
+		mach_port_get_context_from_user
+		mach_port_set_context
+		mach_port_is_connection_for_service
+		task_threads_from_user
+		task_info_from_user
+		task_suspend
+		task_resume
+		task_get_special_port_from_user
+		task_set_special_port
+		semaphore_create
+		semaphore_destroy
+		task_suspend2
+		task_resume2
+		task_map_corpse_info_64
+		mach_task_is_self
+		task_create_identity_token
+		thread_set_exception_ports
+		vm_reallocate
+		mach_vm_read
+		mach_vm_copy
+		mach_vm_read_overwrite
+		mach_vm_map_external
+		mach_vm_remap_external
+		mach_vm_region_recurse
+		_mach_make_memory_entry
+		mach_vm_remap_new_external
+		mach_vm_reallocate
+		task_restartable_ranges_register
+		task_restartable_ranges_synchronize)
+)
+
+(allow sysctl*
+	(require-any
+		(sysctl-name "kern.grade_cputype")
+		(sysctl-name "kern.wq_limit_cooperative_threads")
+		(sysctl-name "security.mac.sandbox.datacollection.max_proc")
+		(sysctl-name "security.mac.sandbox.datacollection.rate")
+		(sysctl-name "security.mac.sandbox.events.telemetry.enabled")
+		(sysctl-name "security.mac.sandbox.protobox.speculative.rate")
+	)
+)
+
+(allow sysctl-read)
+
+(allow system-audit)
+
+(allow system-automount
+	(require-all
+		(process-attribute is-platform-binary)
+		(process-attribute is-restricted)
+	)
+)
+
+(deny system-fcntl)
+(allow system-fcntl
+	(fcntl-command
+		F_GETFD
+		F_SETFD
+		F_GETPATH
+		F_GETPROTECTIONCLASS
+		F_OFD_SETLK
+		F_OFD_GETLK
+		F_SETCONFINED
+		F_ADDFILESIGS_RETURN
+		F_CHECK_LV)
+)
+
+(allow system-fsctl
+	(fsctl-command APFSIOC_SYNC_ROOT_SET_FLAG FSIOC_CAS_BSDFLAGS)
+)
+
+(deny system-mac-syscall)
+(with-filter (mac-policy-name "AMFI")
+	(allow system-mac-syscall
+		(with report)
+	)
+)
+(with-filter (mac-policy-name "AMFI")
+	(allow system-mac-syscall
+		(mac-syscall-number 90 95)
+	)
+)
+(allow system-mac-syscall
+	(require-any
+		(mac-policy-name "Quarantine")
+		(mac-policy-name "Sandbox")
+		(mac-policy-name "vnguard")
+	)
+)
+
+(deny system-memorystatus-control)
+
+(deny system-necp-client-action)
+
+(allow user-preference-read
+	(preference-domain "com.apple.sandboxd")
+)
+
+(allow managed-preference-read
+	(preference-domain "com.apple.sandboxd")
+)
+
+(allow user-preference-write
+	(preference-domain "com.apple.sandboxd")
+)

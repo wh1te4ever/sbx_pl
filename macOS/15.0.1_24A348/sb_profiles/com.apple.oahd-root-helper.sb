@@ -1,0 +1,71 @@
+(version 1)
+(deny default)
+
+(deny dynamic-code-generation)
+
+(deny file-map-executable)
+(allow file-map-executable
+	(require-any
+		(subpath "/system/cryptexes/app")
+		(subpath "/system/cryptexes/os")
+		(subpath "/system/volumes/preboot/cryptexes/app/system")
+		(subpath "/system/volumes/preboot/cryptexes/incoming/os")
+		(subpath "/system/volumes/preboot/cryptexes/os")
+		(subpath "/usr/lib")
+	)
+)
+
+(allow file-read*)
+
+(deny iokit-get-properties)
+
+(allow ipc-posix-shm-read-data
+	(ipc-posix-name "apple.shm.notification_center")
+)
+
+(allow mach-kernel-endpoint)
+
+(allow mach-lookup
+	(require-any
+		(global-name "com.apple.diagnosticd")
+		(global-name "com.apple.logd")
+		(global-name "com.apple.oahd")
+		(global-name "com.apple.system.notification_center")
+	)
+)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(deny nvram*)
+
+(deny process-info*)
+
+(allow process-info-codesignature)
+
+(allow process-info-pidinfo)
+
+(allow signal
+	(target self)
+)
+
+(allow sysctl-read
+	(require-any
+		(sysctl-name "hw.ephemeral_storage")
+		(sysctl-name "kern.info_hiding")
+		(sysctl-name "kern.osvariant_status")
+		(sysctl-name "kern.osversion")
+		(sysctl-name "machdep.ptrauth_enabled")
+		(sysctl-name "sysctl.name2oid")
+		(sysctl-name "sysctl.oidfmt.*")
+	)
+)

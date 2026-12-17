@@ -1,0 +1,18 @@
+{
+  "os": "iOS",
+  "version": "13.4",
+  "build": "17E255",
+  "device": "iPhone12,3",
+  "device_name": "iPhone 11 Pro",
+  "boards": [
+    "D421AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2020WinterFCS/fullrestores/061-20287/0C81F0D6-2166-4954-A6CB-B1F5792C6F12/iPhone11,2,iPhone11,4,iPhone11,6,iPhone12,3,iPhone12,5_13.4_17E255_Restore.ipsw",
+  "kernelcache": "kernelcache.release.iphone12",
+  "kernel_sha256": "cc4d3a7de96b9087f67085a9c84651b0f5fd99278595e1a3554e7501e689150c",
+  "darwin_version": "Darwin Kernel Version 19.4.0: Mon Feb 24 22:05:11 PST 2020; root:xnu-6153.102.3~1/RELEASE_ARM64_T8030",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.763, BuildCommit: ab0a547e4efc722ec57eff055acf183dc29a1a9f",
+  "decompiler": "SandBlaster (cellebrite-labs/sandblaster 7ee67c0 + sandblaster_legacy.patch)",
+  "profile_count": 225
+}

@@ -1,0 +1,13 @@
+(version 1)
+(allow default)
+
+(deny file-write*)
+(allow file-write*
+	(require-any
+		(subpath "/private/tmp")
+		(subpath "/private/var/folders/[^/]+/[^/]+/-tmp-")
+		(subpath "/private/var/tmp")
+	)
+)
+
+(deny file-write-setugid)

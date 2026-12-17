@@ -1,0 +1,61 @@
+(version 1)
+(deny default)
+(allow dynamic-code-generation)
+(allow file-ioctl
+	(literal "/dev/dtracehelper"))
+(allow file-map-executable
+	(require-any (subpath "/system/driverkit/usr/lib")
+(subpath "/system/driverkit/system/library/frameworks")
+(subpath "/system/driverkit/system/library/privateframeworks"))
+	(extension "com.apple.sandbox.executable"))
+(allow file-read*
+	(require-any (literal "/dev/zero")
+(literal "/dev/null")
+(literal "/dev/dtracehelper"))
+	(require-any (literal "/dev/random")
+(literal "/dev/urandom"))
+	(require-any (subpath "/system/driverkit")
+(literal "/usr/lib/dyld"))
+	(subpath "/private/var/db/timezone")
+	(literal "/")
+	(extension "com.apple.sandbox.executable"))
+(allow file-read-metadata
+	(require-any (literal "/etc")
+(literal "/private/etc/localtime"))
+	(literal "/tmp")
+	(literal "/var"))
+(allow file-test-existence)
+(allow file-write-create
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(literal "/cores/")))
+(allow file-write-data
+	(require-any (literal "/dev/zero")
+(literal "/dev/null")
+(literal "/dev/dtracehelper")))
+(allow fs-snapshot-mount)
+(allow iokit-open
+	(iokit-user-client-class "IOUserServer"))
+(allow mach-bootstrap)
+(allow mach-derive-port)
+(allow mach-kernel-endpoint)
+(allow mach-task-inspect
+	(target self)
+	(target self))
+(allow mach-task-name
+	(target self))
+(allow mach-task-read
+	(target self))
+(allow nvram*)
+(allow nvram-delete)
+(allow nvram-get)
+(allow nvram-set)
+(allow socket-option*)
+(allow socket-option-get)
+(allow socket-option-set)
+(allow sysctl-read)
+(allow system-fcntl)
+(allow system-privilege)
+(allow syscall-unix
+	(syscall-number SYS_exit SYS_read SYS_write SYS_open SYS_close SYS_getpid SYS_getuid SYS_geteuid SYS_access SYS_kill SYS_getppid SYS_sigprocmask SYS_ioctl SYS_munmap SYS_mprotect SYS_madvise SYS_getgroups SYS_getpgrp SYS_fcntl SYS_gettimeofday SYS_writev SYS_pread SYS_pwrite SYS_csops SYS_csops_audittoken SYS_kdebug_typefilter SYS_kdebug_trace_string SYS_kdebug_trace64 SYS_pathconf SYS_getrlimit SYS_mmap SYS_lseek SYS_sysctl SYS_getattrlist SYS_sysctlbyname SYS_gettid SYS_shared_region_check_np SYS_psynch_mutexwait SYS_psynch_mutexdrop SYS_psynch_cvbroad SYS_psynch_cvsignal SYS_psynch_cvwait SYS_psynch_rw_unlock SYS_psynch_cvclrprepost SYS_process_policy SYS_issetugid SYS___pthread_kill SYS___pthread_sigmask SYS___disable_threadsignal SYS___semwait_signal SYS_proc_info SYS_stat64 SYS_fstat64 SYS_lstat64 SYS_statfs64 SYS_getauid SYS_getaudit_addr SYS_bsdthread_create SYS_bsdthread_terminate SYS_bsdthread_register SYS_workq_open SYS_workq_kernreturn 372 SYS_kevent_qos SYS_kevent_id SYS___mac_syscall SYS_read_nocancel SYS_write_nocancel SYS_open_nocancel SYS_close_nocancel SYS_sigsuspend_nocancel SYS_writev_nocancel SYS_pwrite_nocancel SYS___semwait_signal_nocancel SYS_fsgetpath SYS_openat SYS_openat_nocancel SYS_bsdthread_ctl SYS_csrctl SYS_work_interval_ctl SYS_getentropy SYS_ulock_wait SYS_ulock_wake SYS_abort_with_payload SYS_kqueue_workloop_ctl SYS_log_data SYS_ulock_wait2))
+(allow syscall-mach)

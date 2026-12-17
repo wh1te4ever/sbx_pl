@@ -1,0 +1,68 @@
+(version 1)
+(deny default)
+(allow file-ioctl
+	(literal "/dev/dtracehelper"))
+(allow file-map-executable
+	(subpath "/usr/lib")
+	(subpath "/System/Library"))
+(allow file-read*
+	(literal "/private/var/containers/Shared/SystemGroup/systemgroup.com.apple.mobilegestaltcache/Library/Caches/com.apple.MobileGestalt.plist")
+	(extension "com.apple.app-sandbox.read")
+	(require-any (literal "/dev/null")
+(literal "/dev/zero"))
+	(require-any (literal "/dev/random")
+(literal "/dev/urandom"))
+	(literal "/dev/dtracehelper")
+	(require-all
+		(file-mode #o0004)
+		(require-any
+			(subpath "/usr/lib")
+			(subpath "/usr/share")
+			(subpath "/System")
+			(subpath "/private/var/db/dyld"))))
+(allow file-read-metadata
+	(require-any (literal "/var")
+(literal "/etc")
+(literal "/tmp"))
+	(subpath "/private/var/db/timezone")
+	(literal "/private/etc/localtime"))
+(allow file-test-existence)
+(allow file-write-data
+	(require-any (literal "/dev/null")
+(literal "/dev/zero")))
+(allow fs-snapshot-mount)
+(allow iokit-open
+	(iokit-user-client-class "AppleJPEGDriverUserClient")
+	(iokit-user-client-class "IOSurfaceAcceleratorClient")
+	(iokit-user-client-class "AGXDevice")
+	(iokit-user-client-class "IOSurfaceRootUserClient")
+	(iokit-user-client-class "IOMobileFramebufferUserClient"))
+(allow iokit-get-properties
+	(iokit-property "IORegistryEntryPropertyKeys")
+	(require-all
+		(iokit-property "AppleJPEGNumCores")
+		(iokit-user-client-class "AppleJPEGDriver"))
+	(require-all
+		(iokit-property "IOSurfaceAcceleratorCapabilitiesDict")
+		(iokit-user-client-class "IOService"))
+	(require-all
+		(iokit-property "AVCSupported")
+		(iokit-user-client-class "AppleAVD"))
+	(require-all
+		(iokit-property "product-id")
+		(iokit-user-client-class "IOPlatformDevice")))
+(allow mach-bootstrap)
+(allow mach-derive-port)
+(allow mach-kernel-endpoint)
+(allow mach-lookup
+	(global-name "com.apple.coremedia.decompressionsession")
+	(require-all
+		(require-not (global-name "com.apple.diagnosticd"))
+		(require-any
+			(global-name "com.apple.mobilegestalt.xpc")
+			(global-name "com.apple.logd"))))
+(allow mach-task-name
+	(target self))
+(allow process-info-codesignature)
+(allow sysctl-read)
+(allow syscall-mach)

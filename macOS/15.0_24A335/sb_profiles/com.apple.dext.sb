@@ -1,0 +1,331 @@
+(version 1)
+(disable-callouts)
+
+(deny default)
+
+(deny mach-lookup
+	(global-name "com.apple.webkit.camera")
+)
+
+(deny darwin-notification-post)
+
+(deny file-clone)
+
+(allow file-ioctl
+	(literal "/dev/dtracehelper")
+)
+
+(deny file-link)
+
+(deny file-map-executable)
+(allow file-map-executable
+	(require-any
+		(extension "com.apple.sandbox.executable")
+		(subpath "/system/cryptexes/app")
+		(subpath "/system/cryptexes/os")
+		(subpath "/system/driverkit/system/library/dyld")
+		(subpath "/system/driverkit/system/library/frameworks")
+		(subpath "/system/driverkit/system/library/privateframeworks")
+		(subpath "/system/driverkit/usr/lib")
+		(subpath "/system/volumes/preboot/cryptexes/app/system")
+		(subpath "/system/volumes/preboot/cryptexes/incoming/os")
+		(subpath "/system/volumes/preboot/cryptexes/os")
+	)
+)
+
+(allow file-read*
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(require-any
+			(subpath "/private/var/cores")
+			(subpath "/private/var/dextcores")
+		)
+	)
+)
+(allow file-read*
+	(require-any
+		(extension "com.apple.sandbox.executable")
+		(literal "/dev/console")
+		(literal "/dev/dtracehelper")
+		(literal "/dev/null")
+		(literal "/dev/random")
+		(literal "/dev/urandom")
+		(literal "/dev/zero")
+		(literal "/system")
+		(literal "/system/volumes")
+		(literal "/system/volumes/preboot")
+		(literal "/system/volumes/preboot/cryptexes")
+		(literal "/system/volumes/preboot/cryptexes/app")
+		(literal "/system/volumes/preboot/cryptexes/incoming")
+		(literal "/usr/lib/dyld")
+		(subpath "/")
+		(subpath "/private/var/db/timezone")
+		(subpath "/system/cryptexes/app")
+		(subpath "/system/cryptexes/os")
+		(subpath "/system/driverkit")
+		(subpath "/system/volumes/preboot/cryptexes/app/system")
+		(subpath "/system/volumes/preboot/cryptexes/incoming/os")
+		(subpath "/system/volumes/preboot/cryptexes/os")
+	)
+)
+
+(allow file-read-metadata
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(require-any
+			(subpath "/private/var/cores")
+			(subpath "/private/var/dextcores")
+		)
+	)
+)
+(allow file-read-metadata
+	(require-any
+		(extension "com.apple.sandbox.executable")
+		(literal "/dev/console")
+		(literal "/dev/dtracehelper")
+		(literal "/dev/null")
+		(literal "/dev/random")
+		(literal "/dev/urandom")
+		(literal "/dev/zero")
+		(literal "/etc")
+		(literal "/private/etc/localtime")
+		(literal "/system")
+		(literal "/system/volumes")
+		(literal "/system/volumes/preboot")
+		(literal "/system/volumes/preboot/cryptexes")
+		(literal "/system/volumes/preboot/cryptexes/app")
+		(literal "/system/volumes/preboot/cryptexes/incoming")
+		(literal "/tmp")
+		(literal "/usr/lib/dyld")
+		(literal "/var")
+		(subpath "/")
+		(subpath "/private/var/db/timezone")
+		(subpath "/system/cryptexes/app")
+		(subpath "/system/cryptexes/os")
+		(subpath "/system/driverkit")
+		(subpath "/system/volumes/preboot/cryptexes/app/system")
+		(subpath "/system/volumes/preboot/cryptexes/incoming/os")
+		(subpath "/system/volumes/preboot/cryptexes/os")
+	)
+)
+
+(allow file-write*
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(require-any
+			(subpath "/private/var/cores")
+			(subpath "/private/var/dextcores")
+		)
+	)
+)
+(allow file-write*
+	(require-any
+		(literal "/dev/console")
+		(literal "/dev/null")
+		(literal "/dev/zero")
+	)
+)
+
+(allow file-write-create
+	(require-all
+		(vnode-type DIRECTORY)
+		(require-any
+			(literal "/private/var/cores")
+			(literal "/private/var/dextcores")
+		)
+	)
+)
+(allow file-write-create
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(require-any
+			(subpath "/private/var/cores")
+			(subpath "/private/var/dextcores")
+		)
+	)
+)
+(allow file-write-create
+	(require-any
+		(literal "/dev/console")
+		(literal "/dev/null")
+		(literal "/dev/zero")
+	)
+)
+
+(allow file-write-data
+	(require-all
+		(vnode-type REGULAR-FILE)
+		(require-any
+			(subpath "/private/var/cores")
+			(subpath "/private/var/dextcores")
+		)
+	)
+)
+(allow file-write-data
+	(require-any
+		(literal "/dev/console")
+		(literal "/dev/dtracehelper")
+		(literal "/dev/null")
+		(literal "/dev/zero")
+	)
+)
+
+(deny iokit-get-properties)
+
+(allow iokit-open-user-client
+	(iokit-registry-entry-class "IOUserServer")
+)
+
+(deny mach-cross-domain-lookup)
+
+(allow mach-kernel-endpoint)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(deny process-info*)
+(allow process-info*
+	(target self)
+)
+
+(allow signal
+	(target self)
+)
+
+(deny socket-ioctl)
+
+(deny syscall-unix)
+(allow syscall-unix
+	(syscall-number
+		SYS_exit
+		SYS_read
+		SYS_write
+		SYS_open
+		SYS_close
+		SYS_unlink
+		SYS_chmod
+		SYS_chown
+		SYS_getfsstat
+		SYS_getpid
+		SYS_getuid
+		SYS_geteuid
+		SYS_access
+		SYS_chflags
+		SYS_fchflags
+		SYS_kill
+		SYS_crossarch_trap
+		SYS_getppid
+		SYS_dup
+		SYS_sigprocmask
+		SYS_ioctl
+		SYS_munmap
+		SYS_mprotect
+		SYS_madvise
+		SYS_getgroups
+		SYS_getpgrp
+		SYS_fcntl
+		SYS_gettimeofday
+		SYS_writev
+		SYS_fchown
+		SYS_fchmod
+		SYS_utimes
+		SYS_futimes
+		SYS_pread
+		SYS_pwrite
+		SYS_quotactl
+		SYS_csops
+		SYS_csops_audittoken
+		SYS_kdebug_typefilter
+		SYS_kdebug_trace_string
+		SYS_kdebug_trace64
+		SYS_pathconf
+		SYS_getrlimit
+		SYS_mmap
+		SYS_lseek
+		SYS_sysctl
+		SYS_getattrlist
+		SYS_setxattr
+		SYS_fsetxattr
+		SYS_removexattr
+		SYS_fremovexattr
+		SYS_sysctlbyname
+		SYS_chmod_extended
+		SYS_fchmod_extended
+		SYS_gettid
+		SYS_shared_region_check_np
+		SYS_psynch_mutexwait
+		SYS_psynch_mutexdrop
+		SYS_psynch_cvbroad
+		SYS_psynch_cvsignal
+		SYS_psynch_cvwait
+		SYS_psynch_rw_rdlock
+		SYS_psynch_rw_wrlock
+		SYS_psynch_rw_unlock
+		SYS_psynch_cvclrprepost
+		SYS_process_policy
+		SYS_issetugid
+		SYS___pthread_kill
+		SYS___pthread_sigmask
+		SYS___disable_threadsignal
+		SYS___semwait_signal
+		SYS_proc_info
+		SYS_stat64
+		SYS_fstat64
+		SYS_lstat64
+		SYS_statfs64
+		SYS_getfsstat64
+		SYS_getauid
+		SYS_getaudit_addr
+		SYS_bsdthread_create
+		SYS_bsdthread_terminate
+		SYS_lchown
+		SYS_bsdthread_register
+		SYS_workq_open
+		SYS_workq_kernreturn
+		SYS_thread_selfid
+		SYS_kevent_qos
+		SYS_kevent_id
+		SYS___mac_syscall
+		SYS_read_nocancel
+		SYS_write_nocancel
+		SYS_open_nocancel
+		SYS_close_nocancel
+		SYS_sigsuspend_nocancel
+		SYS_writev_nocancel
+		SYS_pwrite_nocancel
+		SYS___semwait_signal_nocancel
+		SYS_fsgetpath
+		SYS_guarded_close_np
+		SYS_openat
+		SYS_openat_nocancel
+		SYS_fchmodat
+		SYS_fchownat
+		SYS_fstatat
+		SYS_fstatat64
+		SYS_unlinkat
+		SYS_bsdthread_ctl
+		SYS_csrctl
+		SYS_mach_eventlink_signal
+		SYS_mach_eventlink_wait_until
+		SYS_work_interval_ctl
+		SYS_getentropy
+		SYS_ulock_wait
+		SYS_ulock_wake
+		SYS_abort_with_payload
+		SYS_kqueue_workloop_ctl
+		SYS_log_data
+		SYS_shared_region_map_and_slide_2_np
+		SYS_ulock_wait2
+		SYS_map_with_linking_np)
+)
+
+(allow sysctl-read)

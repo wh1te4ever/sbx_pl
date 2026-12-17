@@ -1,0 +1,20 @@
+(version 1)
+(allow default)
+
+(deny file-write-setugid)
+
+(deny network*
+	(local ip "*:*")
+)
+
+(deny network-outbound
+	(local ip "*:*")
+)
+(allow network-outbound
+	(require-all
+		(local ip "*:*")
+		(control-name "com.apple.flow-divert")
+	)
+)
+
+(deny system-kas-info)

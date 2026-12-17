@@ -4,3 +4,4 @@ macOS/*/kernels/*
 /third_party
 /__pycache__
 extract_sb_profiles.py
+sandblaster_legacy.patch

@@ -1,0 +1,57 @@
+(version 1)
+(deny default)
+
+(allow file-chroot)
+
+(allow file-read*
+	(require-any
+		(literal "/private/var/empty")
+		(literal "/usr")
+		(literal "/usr/sbin")
+		(literal "/usr/sbin/sshd")
+		(subpath "/")
+	)
+)
+
+(allow file-read-metadata
+	(require-any
+		(literal "/etc")
+		(literal "/private/var/empty")
+		(literal "/usr")
+		(literal "/usr/sbin")
+		(literal "/usr/sbin/sshd")
+		(literal "/var")
+		(subpath "/")
+		(subpath "/bin")
+	)
+)
+
+(allow mach-kernel-endpoint)
+
+(allow mach-lookup
+	(require-any
+		(global-name "com.apple.diagnosticd")
+		(global-name "com.apple.logd")
+		(global-name "com.apple.system.logger")
+		(global-name "com.apple.system.notification_center")
+		(global-name "com.apple.system.opendirectoryd.libinfo")
+	)
+)
+
+(allow mach-task-inspect
+	(target self)
+)
+
+(allow mach-task-name
+	(target self)
+)
+
+(allow mach-task-read
+	(target self)
+)
+
+(allow signal
+	(target children self)
+)
+
+(allow sysctl-read)
