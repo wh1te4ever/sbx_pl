@@ -1,0 +1,17 @@
+{
+  "os": "macOS",
+  "version": "13.6",
+  "build": "22G120",
+  "device": "Macmini9,1",
+  "device_name": "Mac mini (M1, Late 2020)",
+  "boards": [
+    "J274AP"
+  ],
+  "ipsw_url": "https://updates.cdn-apple.com/2023FallFCS/fullrestores/042-55833/C0830847-A2F8-458F-B680-967991820931/UniversalMac_13.6_22G120_Restore.ipsw",
+  "kernelcache": "kernelcache.release.mac13g",
+  "kernel_sha256": "d41e9008eef2d24abf61b3025b640d1631e44b670a40697d89f6dd6ddc3fa8c8",
+  "darwin_version": "Darwin Kernel Version 22.6.0: Fri Sep 15 13:41:30 PDT 2023; root:xnu-8796.141.3.700.8~1/RELEASE_ARM64_T8103",
+  "release_check": "appledb",
+  "ipsw_tool": "Version: 3.1.763, BuildCommit: ab0a547e4efc722ec57eff055acf183dc29a1a9f",
+  "profile_count": 14
+}
